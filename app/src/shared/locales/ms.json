@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "Menyimpan {done} daripada {total}…",
   "Earlier meetings saved.": "Mesyuarat terdahulu telah disimpan.",
   "Choose a folder for your meetings": "Pilih folder untuk mesyuarat anda",
-  "Choose": "Pilih"
+  "Choose": "Pilih",
+  "Mongolian": "Bahasa Mongolia",
+  "Read by Nemotron where it is set up": "Dibaca oleh Nemotron jika telah disediakan",
+  "Transcribe during the meeting": "Transkripsi semasa mesyuarat",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Matikan supaya komputer kekal sejuk: Yogurt hanya merakam, dan menulis transkrip selepas mesyuarat tamat."
 }

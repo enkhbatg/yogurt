@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "{total}개 중 {done}개 저장 중…",
   "Earlier meetings saved.": "이전 회의를 저장했어요.",
   "Choose a folder for your meetings": "회의를 저장할 폴더를 고르세요",
-  "Choose": "선택"
+  "Choose": "선택",
+  "Mongolian": "몽골어",
+  "Read by Nemotron where it is set up": "Nemotron이 설정된 경우 Nemotron이 받아씁니다",
+  "Transcribe during the meeting": "회의 중 받아쓰기",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "컴퓨터가 뜨거워지지 않도록 끄세요. Yogurt는 녹음만 하고, 회의가 끝난 뒤 녹취록을 작성합니다."
 }

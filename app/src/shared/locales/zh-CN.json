@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "正在保存 {done}/{total}…",
   "Earlier meetings saved.": "以前的会议已保存。",
   "Choose a folder for your meetings": "为你的会议选择一个文件夹",
-  "Choose": "选择"
+  "Choose": "选择",
+  "Mongolian": "蒙古语",
+  "Read by Nemotron where it is set up": "在已设置的情况下由 Nemotron 识别",
+  "Transcribe during the meeting": "会议期间转写",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "关闭可让电脑保持凉爽：Yogurt 只录音，会议结束后再生成转写稿。"
 }

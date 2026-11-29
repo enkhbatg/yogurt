@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "Đang lưu {done}/{total}…",
   "Earlier meetings saved.": "Đã lưu các cuộc họp trước đây.",
   "Choose a folder for your meetings": "Chọn thư mục cho các cuộc họp của bạn",
-  "Choose": "Chọn"
+  "Choose": "Chọn",
+  "Mongolian": "Tiếng Mông Cổ",
+  "Read by Nemotron where it is set up": "Do Nemotron đọc nếu đã được thiết lập",
+  "Transcribe during the meeting": "Chép lời trong cuộc họp",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Tắt để máy tính không bị nóng: Yogurt chỉ ghi âm và viết bản chép lời sau khi cuộc họp kết thúc."
 }

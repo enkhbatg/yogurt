@@ -852,5 +852,9 @@
   "Saving {done} of {total}…": "Ukládání {done} z {total}…",
   "Earlier meetings saved.": "Dřívější schůzky jsou uložené.",
   "Choose a folder for your meetings": "Vyberte složku pro své schůzky",
-  "Choose": "Vybrat"
+  "Choose": "Vybrat",
+  "Mongolian": "Mongolština",
+  "Read by Nemotron where it is set up": "Přepisuje Nemotron, kde je nastavený",
+  "Transcribe during the meeting": "Přepisovat během schůzky",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Vypněte, aby počítač zůstal chladný: Yogurt jen nahrává a přepis napíše po skončení schůzky."
 }

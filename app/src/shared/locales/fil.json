@@ -821,5 +821,9 @@
   "Saving {done} of {total}…": "Sine-save ang {done} sa {total}…",
   "Earlier meetings saved.": "Na-save na ang mga nakaraang meeting.",
   "Choose a folder for your meetings": "Pumili ng folder para sa mga meeting mo",
-  "Choose": "Piliin"
+  "Choose": "Piliin",
+  "Mongolian": "Mongolian",
+  "Read by Nemotron where it is set up": "Binabasa ng Nemotron kung naka-set up ito",
+  "Transcribe during the meeting": "Mag-transcribe habang may meeting",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "I-off para manatiling malamig ang computer mo: nagre-record lang ang Yogurt, at isinusulat ang transcript pagkatapos ng meeting."
 }

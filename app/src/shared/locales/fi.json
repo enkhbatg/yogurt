@@ -827,5 +827,9 @@
   "Saving {done} of {total}…": "Tallennetaan {done}/{total}…",
   "Earlier meetings saved.": "Aiemmat kokoukset tallennettu.",
   "Choose a folder for your meetings": "Valitse kansio kokouksillesi",
-  "Choose": "Valitse"
+  "Choose": "Valitse",
+  "Mongolian": "Mongolia",
+  "Read by Nemotron where it is set up": "Nemotron lukee, jos se on otettu käyttöön",
+  "Transcribe during the meeting": "Litteroi kokouksen aikana",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Poista käytöstä, niin tietokone pysyy viileänä: Yogurt vain nauhoittaa ja kirjoittaa litteroinnin kokouksen päätyttyä."
 }

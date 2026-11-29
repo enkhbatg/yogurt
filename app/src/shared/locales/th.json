@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "กำลังบันทึก {done} จาก {total}…",
   "Earlier meetings saved.": "บันทึกการประชุมก่อนหน้าแล้ว",
   "Choose a folder for your meetings": "เลือกโฟลเดอร์สำหรับการประชุมของคุณ",
-  "Choose": "เลือก"
+  "Choose": "เลือก",
+  "Mongolian": "ภาษามองโกเลีย",
+  "Read by Nemotron where it is set up": "Nemotron จะถอดความเมื่อตั้งค่าไว้",
+  "Transcribe during the meeting": "ถอดความระหว่างการประชุม",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "ปิดเพื่อไม่ให้คอมพิวเตอร์ร้อน: Yogurt จะบันทึกเสียงอย่างเดียว และเขียนบทถอดความหลังการประชุมจบ"
 }

@@ -27,7 +27,7 @@ import { basename, join } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { isFake, modelsFolder, userDataDir } from './paths'
 import { logToFile } from './log'
-import { includesRecordingCredit, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
+import { includesRecordingCredit, liveTranscriptionOn, loadSettings, localeOf, keepsRecording, recordingReminderOn, spokenSetting, stopsWhenCallEnds, updateSettings, visibilityOf, summaryLanguageSetting } from './settings'
 import { CALL_GONE_MS, micPids, useCallApps, watchEveryMs, type MicApp } from './detect'
 import { systemLocale } from './locale'
 import { language as uiLanguage, onLanguage, setLanguage, t } from '../shared/i18n'
@@ -46,7 +46,8 @@ import { createTray, linuxTrayHost } from './tray'
 import { trayWindowEnd } from './trayMenu'
 import { asrFor, SetupController } from './setup'
 import { fakeMeasure, fakeParakeetMeasure, fakeParakeetTry, measureParakeet, measureSpeed, speedClipPath, speedStore, stopTiming } from './asr/speedCheck'
-import { killStale, parakeetServerPath, vadModelPath, whisperServerPath } from './asr/server'
+import { killStale, nemoSpeechPaths, parakeetServerPath, vadModelPath, whisperServerPath } from './asr/server'
+import { nemotronSetup } from './asr/nemotron'
 import { asrKillSwitch, parakeetCovers } from './asr/parakeet'
 import { createRereads } from './asr/reread'
 import { openStore, type Store } from './store'
@@ -711,7 +712,12 @@ app.whenReady().then(() => {
       setup.wantWhisper()
     },
     // the speed check's findings: whisper on the processor (faster there than on built-in graphics), or after the meeting
-    cpuOnly: () => !!asrNow()?.cpu, afterMeeting: () => !!asrNow()?.afterMeeting, send: (seg) => {
+    cpuOnly: () => !!asrNow()?.cpu, afterMeeting: () => !!asrNow()?.afterMeeting,
+    // Settings → Transcribe during the meeting: off, nothing is read until the meeting ends
+    liveOff: () => !liveTranscriptionOn(loadSettings(settingsFile)),
+    // Mongolian: nemo-speech with the Nemotron GGUF, where it is set up (env, settings.json, or the usual places)
+    nemotron: () => nemotronSetup(process.env, loadSettings(settingsFile), { binary: nemoSpeechPaths(), model: [join(modelsFolder(), 'asr', 'nemotron-asr-streaming-mn-pilot.f16.gguf')] }),
+    send: (seg) => {
     const order = seg.track === 'them' && seg.speaker ? store.speakerOrder(seg.meetingId, seg.speaker) : []
     const colored = { ...seg, speakerColor: speakerColor(seg.track, seg.speaker, order) }
     win?.webContents.send('transcript:segment', colored); sendWidgetTranscript('transcript:segment', colored)

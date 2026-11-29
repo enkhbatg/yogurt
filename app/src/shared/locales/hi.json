@@ -809,5 +809,9 @@
   "Saving {done} of {total}…": "{total} में से {done} सेव हो रही हैं…",
   "Earlier meetings saved.": "पिछली मीटिंग सेव हो गईं।",
   "Choose a folder for your meetings": "अपनी मीटिंग के लिए एक फ़ोल्डर चुनें",
-  "Choose": "चुनें"
+  "Choose": "चुनें",
+  "Mongolian": "मंगोलियाई",
+  "Read by Nemotron where it is set up": "जहाँ सेट अप हो, वहाँ Nemotron पढ़ता है",
+  "Transcribe during the meeting": "मीटिंग के दौरान ट्रांसक्राइब करें",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "कंप्यूटर ठंडा रखने के लिए बंद करें: Yogurt सिर्फ़ रिकॉर्ड करता है, और मीटिंग खत्म होने के बाद ट्रांसक्रिप्ट लिखता है।"
 }

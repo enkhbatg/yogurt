@@ -821,5 +821,9 @@
   "Saving {done} of {total}…": "{done} van {total} bewaren…",
   "Earlier meetings saved.": "Eerdere meetings bewaard.",
   "Choose a folder for your meetings": "Kies een map voor je meetings",
-  "Choose": "Kiezen"
+  "Choose": "Kiezen",
+  "Mongolian": "Mongools",
+  "Read by Nemotron where it is set up": "Gelezen door Nemotron waar het is ingesteld",
+  "Transcribe during the meeting": "Transcriberen tijdens de vergadering",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Zet uit om je computer koel te houden: Yogurt neemt alleen op en schrijft het transcript na afloop van de vergadering."
 }

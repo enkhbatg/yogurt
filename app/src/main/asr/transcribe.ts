@@ -6,6 +6,7 @@ import { tokens } from './echo'
 import { joinSaid, unspaced } from '../../shared/said'
 import { isPromptEcho, isSilenceGuess, isSubtitleCredit, withoutPromptLabel } from './hallucination'
 import { engineFor, garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, parakeetPasses, parakeetSegments, type Engine, type ParakeetToken } from './parakeet'
+import { NEMOTRON_LANGUAGE_NAME, nemotronFields, nemotronSegments, type NemotronAnswer } from './nemotron'
 
 /** What a chunk turns into: lines on meeting time. The meeting and the speaker are added where they are saved. */
 export type Line = Omit<Segment, 'id' | 'meetingId' | 'speaker'> & {
@@ -135,7 +136,7 @@ export const PARAKEET_LOCK_MS = 10_000
  * One request to a speech server's /inference, the server brought back and the request tried again when it crashed or
  * hung: twice at most (a graphics card that hangs twice moves to the processor on the second, #76, and the chunk still gets read).
  */
-async function post(t: Target, samples: Float32Array, fields: Record<string, string>, o: { signal?: AbortSignal; fetchFn?: typeof fetch; timed?: boolean; name?: string }): Promise<unknown> {
+async function post(t: Target, samples: Float32Array, fields: Record<string, string>, o: { signal?: AbortSignal; fetchFn?: typeof fetch; timed?: boolean; name?: string; /** default: whisper.cpp's /inference */ path?: string }): Promise<unknown> {
   const fetchFn = o.fetchFn ?? fetch
   let used: string | undefined
   const send = async () => {
@@ -146,7 +147,7 @@ async function post(t: Target, samples: Float32Array, fields: Record<string, str
     for (const [k, v] of Object.entries(fields)) form.set(k, v)
     used = await t.url()
     const ms = typeof t.timeoutMs === 'function' ? t.timeoutMs(samples.length) : t.timeoutMs ?? requestTimeoutMs(samples.length)
-    return fetchFn(`${used}/inference`, { method: 'POST', body: form, signal: o.signal ? AbortSignal.any([o.signal, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms) })
+    return fetchFn(`${used}${o.path ?? '/inference'}`, { method: 'POST', body: form, signal: o.signal ? AbortSignal.any([o.signal, AbortSignal.timeout(ms)]) : AbortSignal.timeout(ms) })
   }
   let res: Response | undefined
   let t0 = 0
@@ -204,6 +205,23 @@ export function createParakeetReader(t: Target, o: { signal?: AbortSignal; fetch
     // tokens a second of clear speech where that is known: a chunk is cut at pauses of 1 s, so a slow talker's shorter pauses are in it
     const spoken = (c.clearMs ?? 0) >= GARBAGE_MIN_CLEAR_MS ? c.clearMs! / 1000 : c.samples.length / 16000
     return { lines, text: joinSaid(lines.map((l) => l.text)), ...garbageSignal(tokens, spoken) }
+  }
+}
+
+/**
+ * Mongolian through nemo-speech (asr/nemotron.ts): each finished chunk is one request to its OpenAI-style
+ * /v1/audio/transcriptions, told mn-MN, and its words become lines the way whisper's segments do. A partial reads
+ * nothing: the open chunk is not read again every 0.8 s, which is what keeps a laptop's processor busy (and hot) in a
+ * meeting; the line shows when the chunk ends, a second after someone stops talking.
+ */
+export function createNemotronTranscriber(t: Target, o: { signal?: AbortSignal; fetchFn?: typeof fetch; onLanguage?: Opts['onLanguage'] } = {}): Transcribe {
+  return async (c, opt) => {
+    if (opt?.partial) return []
+    const body = (await post(t, c.samples, nemotronFields(), { signal: o.signal, fetchFn: o.fetchFn, timed: true, name: 'nemo-speech', path: '/v1/audio/transcriptions' })) as NemotronAnswer
+    const lines = linesOf(c, nemotronSegments(body, c.samples.length / 16000), '')
+    const text = joinSaid(lines.map((l) => l.text))
+    if (text.trim()) o.onLanguage?.(c.track, NEMOTRON_LANGUAGE_NAME, text.length, true)
+    return lines
   }
 }
 

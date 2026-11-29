@@ -809,5 +809,9 @@
   "Saving {done} of {total}…": "Mentés: {done}/{total}…",
   "Earlier meetings saved.": "A korábbi megbeszélések mentve.",
   "Choose a folder for your meetings": "Válassz mappát a megbeszéléseidnek",
-  "Choose": "Kiválasztás"
+  "Choose": "Kiválasztás",
+  "Mongolian": "Mongol",
+  "Read by Nemotron where it is set up": "A Nemotron olvassa, ahol be van állítva",
+  "Transcribe during the meeting": "Átírás a megbeszélés alatt",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Kapcsold ki, hogy hűvös maradjon a géped: a Yogurt csak rögzít, és a megbeszélés után írja meg az átiratot."
 }

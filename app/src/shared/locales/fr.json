@@ -837,5 +837,9 @@
   "Saving {done} of {total}…": "Enregistrement de {done} sur {total}…",
   "Earlier meetings saved.": "Réunions précédentes enregistrées.",
   "Choose a folder for your meetings": "Choisissez un dossier pour vos réunions",
-  "Choose": "Choisir"
+  "Choose": "Choisir",
+  "Mongolian": "Mongol",
+  "Read by Nemotron where it is set up": "Lu par Nemotron là où il est configuré",
+  "Transcribe during the meeting": "Transcrire pendant la réunion",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Désactivez pour que votre ordinateur reste frais : Yogurt ne fait qu’enregistrer, et écrit la transcription après la réunion."
 }

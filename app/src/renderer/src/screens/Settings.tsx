@@ -123,6 +123,11 @@ export function Settings({ revision = 0, focus }: { revision?: number; focus?: s
     const on = !prefs.stopWhenCallEnds
     void general.save(async () => { await window.yogurt.settings.setStopWhenCallEnds(on); setPrefs(p => p && { ...p, stopWhenCallEnds: on }) }, 'settings-auto-stop-retry')
   }
+  const liveTranscription = () => {
+    if (!prefs) return
+    const on = !prefs.liveTranscription
+    void general.save(async () => { await window.yogurt.settings.setLiveTranscription(on); setPrefs(p => p && { ...p, liveTranscription: on }) }, 'settings-live-transcription-retry')
+  }
   const menuBar = async () => {
     if (!prefs) return
     await window.yogurt.settings.setShowInMenuBar(!prefs.showInMenuBar)
@@ -216,6 +221,16 @@ export function Settings({ revision = 0, focus }: { revision?: number; focus?: s
                 <p className="settings-description">{t('Automatically end the recording a few seconds after you hang up.')}</p>
               </div>
               <button data-testid="autostop-toggle" disabled={!prefs || general.busy} role="switch" aria-checked={!!prefs?.stopWhenCallEnds} aria-label={t('Stop recording when the call ends')} onClick={autoStop}
+                className="settings-toggle">
+                <span className="settings-toggle-knob" />
+              </button>
+            </div>
+            <div className="settings-row">
+              <div className="settings-row-copy">
+                <p className="settings-label">{t('Transcribe during the meeting')}</p>
+                <p className="settings-description">{t('Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.')}</p>
+              </div>
+              <button data-testid="live-transcription-toggle" disabled={!prefs || general.busy} role="switch" aria-checked={!!prefs?.liveTranscription} aria-label={t('Transcribe during the meeting')} onClick={liveTranscription}
                 className="settings-toggle">
                 <span className="settings-toggle-knob" />
               </button>

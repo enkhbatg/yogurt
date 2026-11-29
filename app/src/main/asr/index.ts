@@ -14,7 +14,8 @@ import { whisperLanguage, type Spoken } from '../../shared/spoken'
 import { basename, dirname, join } from 'node:path'
 import { createWhisperServer, parakeetServerPath, recoverer, vadModelPath, whisperServerPath, type WhisperServer } from './server'
 import { clipStart, hearsClip } from './speedCheck'
-import { createTranscriber, type Line, type Target, type Transcribe } from './transcribe'
+import { createNemotronTranscriber, createTranscriber, type Line, type Target, type Transcribe } from './transcribe'
+import type { NemotronSetup } from './nemotron'
 import { engineFor, parakeetCovers } from './parakeet'
 import { meetingWords, respell, whisperPrompt } from '../vocab'
 import type { TranscriptPartial } from '../../shared/types'
@@ -70,8 +71,10 @@ function speechOff(s: Session, why: string) {
 /** what the Mac's speech can do, read once at start-up (nothing where it is not available) */
 let speechLocales: SpeechLocales = { available: false, supported: [], installed: [] }
 let speechDeps: { ui: () => string; last: () => string | null; install: (locale: string) => Promise<boolean> } | undefined
-/** the spoken language picked (English only or Multi-language), read each time it matters */
+/** the spoken language picked (English only, Multi-language or Mongolian), read each time it matters */
 let spokenNow: () => Spoken = () => 'en'
+/** live transcription is turned off in Settings: meetings are only recorded, and transcribed once they end */
+let liveOffNow: () => boolean = () => false
 const installing = new Set<string>()
 /**
  * The locale Apple's speech listens in for a new meeting, or null for whisper only. A wanted locale whose model is not on the
@@ -87,6 +90,8 @@ export function speechLocaleFor(meetingId?: string): string | null {
 }
 function decide(): string | null {
   if (!speechDeps || !speechLocales.available) return null
+  // nothing is read live, Apple's live words included
+  if (liveOffNow()) return null
   const wanted = wantedSpeechLocale({ spoken: spokenNow(), supported: speechLocales.supported, last: speechDeps.last(), ui: speechDeps.ui() })
   if (!wanted) return null
   if (speechLocales.installed.includes(wanted)) return wanted
@@ -112,7 +117,7 @@ type SessionStore = Pick<Store, 'updateMeeting'> & Partial<Pick<Store, 'segments
  * The speech servers while meetings need them: whisper (the model for this computer), and with Parakeet in use
  * parakeet-server and, where the main whisper is a bigger model, a small whisper that hears which language a track is in.
  */
-type Slot = 'whisper' | 'parakeet' | 'lid'
+type Slot = 'whisper' | 'parakeet' | 'lid' | 'nemotron'
 /**
  * parakeet-server never answered in a meeting (it won't start here): the next meetings start on whisper instead of
  * finding that out again. Only until Yogurt is started again, when it gets another try.
@@ -165,7 +170,7 @@ export function onWhisperGpuOff(cb: () => void) { gpuOffListener = cb }
 
 /** One whisper-server while meetings need it: started (warmed up) when one starts, let go a while after the last */
 /** keepCpu: the speed check found the processor faster than the graphics here: whisper never tries the graphics */
-function serverFor(model: string, pidFile: string | undefined, make?: (model: string, pidFile?: string) => WhisperServer, o: { cpuOnly?: boolean; keepCpu?: boolean; slot?: Slot } = {}): WhisperServer {
+function serverFor(model: string, pidFile: string | undefined, make?: (model: string, pidFile?: string) => WhisperServer, o: { cpuOnly?: boolean; keepCpu?: boolean; slot?: Slot; /** nemotron: where nemo-speech is */ binary?: string } = {}): WhisperServer {
   clearTimeout(idleTimer)
   const slot = o.slot ?? 'whisper'
   const key = `${model}|${pidFile}`
@@ -175,6 +180,8 @@ function serverFor(model: string, pidFile: string | undefined, make?: (model: st
   // Parakeet: Metal on a Mac; on Windows and Linux always the processor, where it was timed (never Vulkan, which nobody measured)
   const srv = make ? make(model, pidFile)
     : slot === 'parakeet' ? createWhisperServer({ binary: parakeetServerPath(), engine: 'parakeet', model, pidFile, cpuOnly: process.platform !== 'darwin' })
+    // nemo-speech loads and warms the GGUF in 5 s on an M2 once it is in the disk cache, nearly 30 s the first time
+    : slot === 'nemotron' ? createWhisperServer({ binary: o.binary!, engine: 'nemotron', model, pidFile, cpuOnly: o.cpuOnly })
     : createWhisperServer({ binary: whisperServerPath(), model, pidFile, vadModel: vadModelPath(), gpuFallback: process.platform !== 'darwin' && !o.keepCpu, cpuOnly: o.cpuOnly || o.keepCpu, onGpuOff: () => gpuOffListener?.(), checkGpu: async (url) => { const clip = clipStart(); return !clip || hearsClip(url, clip) } })
   servers.set(slot, { srv, key })
   return srv
@@ -248,6 +255,13 @@ export function hookTranscription(p: {
   cpuOnly?: () => boolean
   /** Windows and Linux, from the speed check: no speech model keeps up live, so meetings are transcribed after they end */
   afterMeeting?: () => boolean
+  /**
+   * Settings: nothing is read during a meeting (no speech server, no Apple speech), so a laptop stays cool; the
+   * recording is transcribed once the meeting ends
+   */
+  liveOff?: () => boolean
+  /** nemo-speech and the Mongolian Nemotron GGUF (asr/nemotron.ts), where set up: it reads meetings in Mongolian */
+  nemotron?: () => NemotronSetup | null | undefined
   /** the meeting's folder, where the mic without echo is kept for listening back (#166); none: not kept */
   meetingDir?: (meetingId: string) => string
 }): () => void {
@@ -256,6 +270,7 @@ export function hookTranscription(p: {
   void loadAec3()
   queuedListener = p.queued
   spokenNow = p.spoken ?? (() => 'en')
+  liveOffNow = p.liveOff ?? (() => false)
   if (p.speech && appleSpeechAvailable(p.speech.host)) {
     const sp = p.speech
     speechDeps = { ui: sp.ui, last: sp.last, install: sp.install ?? ((l) => installSpeechLocale(sp.binary, l)) }
@@ -281,13 +296,36 @@ export function hookTranscription(p: {
       if (locked && s.speech && speechDisagrees(s.speech, lang)) speechOff(s, `whisper heard ${lang}, not ${s.speech}`)
     }
     const promptOf = () => { const m = p.store.meeting?.(id); return m ? whisperPrompt(meetingWords(m)) : '' }
+    /** nothing is read while the meeting is on (Settings); a saved recording is read as always */
+    const liveOff = !later && !!p.liveOff?.()
+    const pidBeside = (name: string) => (p.pidFile ? join(dirname(p.pidFile), name) : undefined)
+    /** Mongolian picked (or the recording's own language) and Nemotron set up here: it reads both tracks */
+    const nemo = (options?.language ?? whisperLanguage(spokenNow())) === 'mn' ? p.nemotron?.() ?? undefined : undefined
     if (p.transcriber) { const f = p.transcriber; transcribe = async (c, o) => f(c, (l, n, locked) => hear(l, n, locked), o) }
     // fake mode's stand-in is loaded only in fake mode, so it stays out of what real runs load
     // (the fixtures are in English, so with Parakeet there it reads them in either mode)
     else if (isFake()) transcribe = async (c, o) => (await import('./fake')).fakeTranscribe(c, o, promptOf(), whisperLanguage(spokenNow()), engineFor({ parakeet: !!p.parakeet?.(), language: 'en' }).engine)
+    else if (nemo) {
+      const nm = serverFor(nemo.model, pidBeside('nemo-speech.pid'), p.server, { slot: 'nemotron', binary: nemo.binary })
+      nm.resetBudget()
+      console.info('ASR', `${later ? 'a saved recording' : 'meeting start'}: Nemotron (${basename(nemo.model)}) reads both tracks in Mongolian${liveOff ? ', once the meeting ends' : ''}`)
+      // the model takes a few seconds to load: start now, so the first chunk does not wait for it
+      if (!liveOff) nm.url().catch((e) => console.error('nemo-speech did not start', e))
+      const gaveUp = () => {
+        if (later || s.pipeline?.paused()) return
+        console.warn('ASR nemo-speech will not be started again this meeting: live transcription pauses, and the saved recording finishes the transcript after the meeting')
+        s.pipeline?.pause()
+        warnOnce('live-paused')
+      }
+      transcribe = createNemotronTranscriber({ url: () => nm.url(), recover: (reason, used) => recoverer(nm, { gaveUp })(reason, used),
+        // a saved recording has no hurry
+        timeoutMs: (n) => (later ? Math.max(nm.timeoutMs(n), Math.round((n / 16) * 10)) : nm.timeoutMs(n)) },
+      { signal: options?.signal, onLanguage: (_t, lang, chars, locked) => hear(lang, chars, locked) })
+    }
     else {
       const model = p.modelPath()
       if (model) {
+        if ((options?.language ?? whisperLanguage(spokenNow())) === 'mn') console.warn('ASR Mongolian is picked but Nemotron is not set up here (YOGURT_NEMO_SPEECH / YOGURT_NEMOTRON_MODEL, or "nemotron" in settings.json): whisper is told mn')
         const keepCpu = !!p.cpuOnly?.()
         let srv = serverFor(model, p.pidFile, p.server, { keepCpu })
         srv.resetBudget()
@@ -295,7 +333,6 @@ export function hookTranscription(p: {
         if (!sessions.size) srv.gpuAgain(later ? 'a saved recording' : 'a new meeting')
         const pk = parakeetTrouble ? undefined : p.parakeet?.()
         const told = options?.language ?? whisperLanguage(spokenNow())
-        const pidBeside = (name: string) => (p.pidFile ? join(dirname(p.pidFile), name) : undefined)
         const pkSrv = pk && serverFor(pk.model, pidBeside('parakeet-server.pid'), p.server, { slot: 'parakeet' })
         // the small whisper, where the main one is a bigger model: on the processor on Windows and Linux (it is tiny, and the graphics card stays the main whisper's)
         const lidSrv = pk && pk.lid !== model ? serverFor(pk.lid, pidBeside('whisper-server-lid.pid'), p.server, { slot: 'lid', keepCpu: process.platform !== 'darwin' }) : undefined
@@ -305,7 +342,8 @@ export function hookTranscription(p: {
           : told ? (parakeetCovers(told) ? `Parakeet (${basename(pk.model)}) reads both tracks, the language is given as ${told}; whisper (${basename(model)}) stands by` : `whisper (${basename(model)}) reads both tracks: Parakeet does not know ${told}`)
           : `Multi-language: whisper (${basename(pk.lid)}) hears each track's language first, then Parakeet (${basename(pk.model)}) reads the languages it covers and whisper (${basename(model)}) the rest`}`)
         // the models take a few seconds to load: start now, so the first chunk does not wait for them (not for a meeting read after it ends)
-        if (!pk) { if (later || !p.afterMeeting?.()) srv.url().catch((e) => console.error('whisper-server did not start', e)) }
+        if (liveOff) { /* nothing to warm up: the recording is read after the meeting */ }
+        else if (!pk) { if (later || !p.afterMeeting?.()) srv.url().catch((e) => console.error('whisper-server did not start', e)) }
         else {
           if (!told || parakeetCovers(told)) pkSrv!.url().catch((e) => console.error('parakeet-server did not start', e))
           // the whisper that hears languages (Multi-language only); the bigger one starts when a track needs it
@@ -427,8 +465,10 @@ export function hookTranscription(p: {
     if (s.speech) s.pipeline?.setQuickReads(false)
     // the speed check found no speech model that keeps up live here: the meeting is recorded, and the saved recording
     // gives the transcript once it ends (never a refusal to record). Not with Parakeet, which only reads live where it keeps up.
-    if (!later && s.pipeline && p.afterMeeting?.() && !p.parakeet?.()) {
-      console.info('ASR this computer transcribes meetings after they end: live transcription is off')
+    // Turned off in Settings: the same, whatever reads the meeting. (Nemotron keeps up live wherever it runs, so the
+    // speed check's verdict on whisper says nothing about it.)
+    if (!later && s.pipeline && (liveOff || (p.afterMeeting?.() && !p.parakeet?.() && !nemo))) {
+      console.info(liveOff ? 'ASR live transcription is turned off in Settings: the meeting is recorded, and transcribed once it ends' : 'ASR this computer transcribes meetings after they end: live transcription is off')
       s.pipeline.pause()
       setTimeout(() => warnOnce('live-paused'), NO_MODEL_NOTE_DELAY_MS)
     }

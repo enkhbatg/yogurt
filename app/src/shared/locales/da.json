@@ -821,5 +821,9 @@
   "Saving {done} of {total}…": "Gemmer {done} af {total}…",
   "Earlier meetings saved.": "Tidligere møder er gemt.",
   "Choose a folder for your meetings": "Vælg en mappe til dine møder",
-  "Choose": "Vælg"
+  "Choose": "Vælg",
+  "Mongolian": "Mongolsk",
+  "Read by Nemotron where it is set up": "Læses af Nemotron, hvor den er sat op",
+  "Transcribe during the meeting": "Transskribér under mødet",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Slå fra for at holde computeren kølig: Yogurt optager kun og skriver transskriptionen, når mødet er slut."
 }

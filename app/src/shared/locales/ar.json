@@ -877,5 +877,9 @@
   "Saving {done} of {total}…": "جارٍ الحفظ: {done} من {total}…",
   "Earlier meetings saved.": "تم حفظ الاجتماعات السابقة.",
   "Choose a folder for your meetings": "اختر مجلدًا لاجتماعاتك",
-  "Choose": "اختيار"
+  "Choose": "اختيار",
+  "Mongolian": "المنغولية",
+  "Read by Nemotron where it is set up": "يقرأها Nemotron حيث يكون مُعدًّا",
+  "Transcribe during the meeting": "النسخ أثناء الاجتماع",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "أوقفه لإبقاء حاسوبك باردًا: يسجّل Yogurt فقط، ويكتب النص بعد انتهاء الاجتماع."
 }

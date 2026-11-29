@@ -849,5 +849,9 @@
   "Saving {done} of {total}…": "Збереження: {done} з {total}…",
   "Earlier meetings saved.": "Попередні зустрічі збережено.",
   "Choose a folder for your meetings": "Виберіть папку для зустрічей",
-  "Choose": "Вибрати"
+  "Choose": "Вибрати",
+  "Mongolian": "Монгольська",
+  "Read by Nemotron where it is set up": "Розпізнає Nemotron, якщо його налаштовано",
+  "Transcribe during the meeting": "Транскрибувати під час зустрічі",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Вимкніть, щоб комп’ютер не нагрівався: Yogurt лише записує, а транскрипцію робить після зустрічі."
 }

@@ -824,5 +824,9 @@
   "Saving {done} of {total}…": "Αποθήκευση {done} από {total}…",
   "Earlier meetings saved.": "Οι προηγούμενες συσκέψεις αποθηκεύτηκαν.",
   "Choose a folder for your meetings": "Επιλέξτε φάκελο για τις συσκέψεις σας",
-  "Choose": "Επιλογή"
+  "Choose": "Επιλογή",
+  "Mongolian": "Μογγολικά",
+  "Read by Nemotron where it is set up": "Το διαβάζει το Nemotron όπου έχει ρυθμιστεί",
+  "Transcribe during the meeting": "Μεταγραφή κατά τη σύσκεψη",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Απενεργοποιήστε για να μένει δροσερός ο υπολογιστής: το Yogurt μόνο ηχογραφεί και γράφει τη μεταγραφή μετά τη σύσκεψη."
 }

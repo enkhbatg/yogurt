@@ -779,5 +779,9 @@
   "Saving {done} of {total}…": "{total} 件中 {done} 件を保存中…",
   "Earlier meetings saved.": "これまでのミーティングを保存しました。",
   "Choose a folder for your meetings": "ミーティングを保存するフォルダを選んでください",
-  "Choose": "選択"
+  "Choose": "選択",
+  "Mongolian": "モンゴル語",
+  "Read by Nemotron where it is set up": "Nemotron が設定されていれば Nemotron が読み取ります",
+  "Transcribe during the meeting": "ミーティング中に文字起こし",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "オフにするとパソコンが熱くなりません。Yogurt は録音だけを行い、ミーティング終了後に文字起こしを作成します。"
 }

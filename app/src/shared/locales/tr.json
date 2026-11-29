@@ -809,5 +809,9 @@
   "Saving {done} of {total}…": "{total} toplantıdan {done} tanesi kaydediliyor…",
   "Earlier meetings saved.": "Önceki toplantılar kaydedildi.",
   "Choose a folder for your meetings": "Toplantılarınız için bir klasör seçin",
-  "Choose": "Seç"
+  "Choose": "Seç",
+  "Mongolian": "Moğolca",
+  "Read by Nemotron where it is set up": "Kuruluysa Nemotron tarafından okunur",
+  "Transcribe during the meeting": "Toplantı sırasında yazıya dök",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Bilgisayarınız ısınmasın diye kapatın: Yogurt yalnızca kayıt yapar ve dökümü toplantı bittikten sonra yazar."
 }

@@ -62,8 +62,12 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   hideEventsWithoutCallLink?: boolean
   /** names, products and acronyms to spell right in transcripts and notes (shared/jargon.ts) */
   jargon?: string[]
-  /** the language people speak in meetings: English only unless 'multi' (shared/spoken.ts) */
+  /** the language people speak in meetings: English only unless 'multi' or 'mn' (shared/spoken.ts) */
   spoken?: Spoken
+  /** meetings are transcribed while they go on; on unless turned off (false: only recorded, transcribed once they end) */
+  liveTranscription?: boolean
+  /** nemo-speech and the Mongolian Nemotron GGUF, for meetings in Mongolian (asr/nemotron.ts); YOGURT_NEMO_SPEECH / YOGURT_NEMOTRON_MODEL win */
+  nemotron?: { binary?: string; model?: string }
   /** the default for newly written summaries; the meeting's language when left out */
   summaryLanguage?: string
   /** a copy of each meeting goes to autoExportFolder as Markdown (autoExport.ts); off unless turned on */
@@ -80,6 +84,9 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
 export const spokenSetting = (s: Settings): Spoken => spokenOf(s.spoken)
 
 export const summaryLanguageSetting = (s: Settings): string => isLocale(s.summaryLanguage) ? s.summaryLanguage : ''
+
+/** "Transcribe during the meeting": on by default; off, a meeting is transcribed from its recording once it ends */
+export const liveTranscriptionOn = (s: Settings): boolean => s.liveTranscription !== false
 
 /** "Stop recording when the call ends": on by default */
 export const stopsWhenCallEnds = (s: Settings): boolean => s.stopWhenCallEnds !== false

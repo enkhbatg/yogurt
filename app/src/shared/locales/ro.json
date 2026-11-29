@@ -838,5 +838,9 @@
   "Saving {done} of {total}…": "Se salvează {done} din {total}…",
   "Earlier meetings saved.": "Întâlnirile anterioare au fost salvate.",
   "Choose a folder for your meetings": "Alegeți un dosar pentru întâlnirile dvs.",
-  "Choose": "Alegeți"
+  "Choose": "Alegeți",
+  "Mongolian": "Mongolă",
+  "Read by Nemotron where it is set up": "Citit de Nemotron acolo unde este configurat",
+  "Transcribe during the meeting": "Transcrie în timpul întâlnirii",
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Dezactivează ca să nu se încălzească computerul: Yogurt doar înregistrează și scrie transcrierea după ce se termină întâlnirea."
 }

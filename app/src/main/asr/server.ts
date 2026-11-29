@@ -6,6 +6,7 @@ import { availableParallelism } from 'node:os'
 import { basename, dirname, join } from 'node:path'
 import { helperFile } from '../../shared/platform'
 import { requestTimeoutMs } from './transcribe'
+import { nemotronArgs } from './nemotron'
 
 /**
  * whisper-server (whisper.cpp, built by scripts/native.sh) on 127.0.0.1 with a random port.
@@ -59,6 +60,19 @@ export function parakeetServerPath(): string {
   return candidates.find((c) => existsSync(c)) ?? candidates.at(-1)!
 }
 
+/**
+ * Where a bundled nemo-speech would be (resources/nemo-speech/bin, its dylibs in ../lib beside it), best first. Not
+ * shipped with Yogurt: asr/nemotron.ts takes the first that is there, after YOGURT_NEMO_SPEECH and settings.json.
+ */
+export function nemoSpeechPaths(): string[] {
+  const file = process.platform === 'win32' ? 'nemo-speech.exe' : 'nemo-speech'
+  return [
+    process.resourcesPath && join(process.resourcesPath, 'nemo-speech', 'bin', file),
+    join(__dirname, '../../resources/nemo-speech/bin', file),
+    join(__dirname, '../../../resources/nemo-speech/bin', file),
+  ].filter((x): x is string => !!x)
+}
+
 /** How a left-over process is looked up and killed; tests stand in for it */
 export type ProcessLookup = { name(pid: number): string | null; kill(pid: number): void }
 const realLookup: ProcessLookup = {
@@ -67,7 +81,7 @@ const realLookup: ProcessLookup = {
 }
 
 /** the speech programs Yogurt starts: a left-over one of either is cleaned up */
-const SERVERS = ['whisper-server', 'parakeet-server']
+const SERVERS = ['whisper-server', 'parakeet-server', 'nemo-speech']
 /**
  * A whisper-server (or parakeet-server) left over from a Yogurt that was killed would hold memory and a port forever.
  * The pid file names it; it is killed only if that pid is still a program called that (pids get reused).
@@ -84,8 +98,11 @@ export function killStale(pidFile: string, deps: ProcessLookup = realLookup) {
 type Opts = {
   binary: string
   model: string
-  /** parakeet: parakeet-server, which takes the model, the address and the threads, and has no VAD or beam */
-  engine?: 'whisper' | 'parakeet'
+  /**
+   * parakeet: parakeet-server, which takes the model, the address and the threads, and has no VAD or beam.
+   * nemotron: `nemo-speech serve` (asr/nemotron.ts), an OpenAI-style API with its own arguments and health check.
+   */
+  engine?: 'whisper' | 'parakeet' | 'nemotron'
   /** the VAD model: whisper skips what isn't speech */
   vadModel?: string
   /** how long loading the model may take before giving up (it takes seconds) */
@@ -129,7 +146,9 @@ const CPU_SAMPLES = 2
 
 export function createWhisperServer(o: Opts) {
   /** the program's name in the log and in errors */
-  const name = o.engine === 'parakeet' ? 'parakeet-server' : 'whisper-server'
+  const name = o.engine === 'parakeet' ? 'parakeet-server' : o.engine === 'nemotron' ? 'nemo-speech' : 'whisper-server'
+  /** what answers ok once the model is in: nemo-speech says so on /ready (after its warmup); the whisper.cpp servers on / */
+  const health = o.engine === 'nemotron' ? '/ready' : '/'
   let child: ChildProcess | null = null
   let starting: Promise<string> | null = null
   let address: string | null = null
@@ -171,10 +190,12 @@ export function createWhisperServer(o: Opts) {
     const port = await freePort()
     // beam 5, as in the model eval
     // 4 threads, never more than the computer has: with more, ggml's spinning threads made whisper 5 to 200 times slower
-    const args = ['-m', o.model, '--host', '127.0.0.1', '--port', String(port), '-t', String(o.threads ?? Math.min(4, availableParallelism()))]
-    if (o.engine !== 'parakeet') args.push('-bs', '5')
-    if (o.vadModel && o.engine !== 'parakeet') args.push('--vad', '-vm', o.vadModel)
-    if (cpuOnly) args.push('-ng')
+    const args = o.engine === 'nemotron' ? nemotronArgs({ model: o.model, port, cpuOnly }) : ['-m', o.model, '--host', '127.0.0.1', '--port', String(port), '-t', String(o.threads ?? Math.min(4, availableParallelism()))]
+    if (o.engine === undefined || o.engine === 'whisper') {
+      args.push('-bs', '5')
+      if (o.vadModel) args.push('--vad', '-vm', o.vadModel)
+    }
+    if (cpuOnly && o.engine !== 'nemotron') args.push('-ng')
     // which model goes in the log too: a report of poor transcripts needs to know if a smaller model was picked (#107)
     console.info('ASR', `${name} starts with ${basename(o.model)} on ${cpuOnly ? 'the processor' : 'the graphics card if it can'}`)
     const p = spawn(o.binary, args, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true })
@@ -204,7 +225,7 @@ export function createWhisperServer(o: Opts) {
     const healthy = (async () => {
       const deadline = Date.now() + (o.startTimeoutMs ?? 90_000)
       while (Date.now() < deadline) {
-        try { if ((await fetch(url + '/', { signal: AbortSignal.timeout(2000) })).ok) return url } catch { /* not up yet */ }
+        try { if ((await fetch(url + health, { signal: AbortSignal.timeout(2000) })).ok) return url } catch { /* not up yet */ }
         await new Promise((r) => setTimeout(r, 150))
       }
       throw new Error(`${name} did not start in time`)
@@ -307,7 +328,7 @@ export function createWhisperServer(o: Opts) {
     async alive(at?: string): Promise<boolean> {
       const a = at ?? address
       if (!a) return false
-      try { return (await fetch(a + '/', { signal: AbortSignal.timeout(2000) })).ok } catch { return false }
+      try { return (await fetch(a + health, { signal: AbortSignal.timeout(2000) })).ok } catch { return false }
     },
     /** hard stop, for quitting (no waiting) */
     kill() { if (child) { ended.add(child); child.kill('SIGKILL') } },
