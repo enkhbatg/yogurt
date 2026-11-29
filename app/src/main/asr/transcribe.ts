@@ -6,7 +6,7 @@ import { tokens } from './echo'
 import { joinSaid, unspaced } from '../../shared/said'
 import { isPromptEcho, isSilenceGuess, isSubtitleCredit, withoutPromptLabel } from './hallucination'
 import { engineFor, garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, parakeetPasses, parakeetSegments, type Engine, type ParakeetToken } from './parakeet'
-import { NEMOTRON_LANGUAGE_NAME, nemotronFields, nemotronSegments, type NemotronAnswer } from './nemotron'
+import { cyrillicShare, isMongolian, NEMOTRON_CYRILLIC, NEMOTRON_LANGUAGE_NAME, nemotronFields, nemotronSegments, type NemotronAnswer } from './nemotron'
 
 /** What a chunk turns into: lines on meeting time. The meeting and the speaker are added where they are saved. */
 export type Line = Omit<Segment, 'id' | 'meetingId' | 'speaker'> & {
@@ -100,7 +100,7 @@ type Opts = Target & {
      */
     lid?: Target
     /** a track got its reader, or changed it: which, and why (for the log; whisper that can't keep up live pauses here) */
-    onEngine?: (track: Track, engine: Engine, why: string) => void
+    onEngine?: (track: Track, engine: Reader, why: string) => void
     /**
      * a language Parakeet doesn't cover was clearly heard (whisper's name for it), told once per language as soon as
      * it is: on the first such chunk, or when a track falls off Parakeet over it. A bigger whisper may be fetched.
@@ -112,7 +112,20 @@ type Opts = Target & {
      */
     onFailed?: (f: { track: Track; error: unknown; never: boolean }) => void
   }
+  /**
+   * Multi-language: nemo-speech with the Mongolian Nemotron (asr/nemotron.ts), for tracks in Mongolian. A chunk whisper
+   * is unsure of is read by it too; read in Cyrillic, the chunk is Mongolian, and once a track has been for 10 s it
+   * reads the rest of the track (English said in it included). None: whisper (and Parakeet) as before.
+   */
+  nemotron?: Target & {
+    /** who reads a track changed (where there is no Parakeet to tell it) */
+    onEngine?: (track: Track, engine: Reader, why: string) => void
+    /** nemo-speech failed twice in a row on a track: whisper has it for the rest of the meeting */
+    onFailed?: (f: { track: Track; error: unknown }) => void
+  }
 }
+/** who reads a track: Parakeet or whisper (asr/parakeet.ts engineFor), or Nemotron for Mongolian */
+export type Reader = Engine | 'nemotron'
 
 /** a chunk takes well under its own length to transcribe: 4 times that (at least 30 s) means the server hung */
 export const requestTimeoutMs = (samples: number): number => Math.max(30_000, Math.round((samples / 16) * 4))
@@ -251,7 +264,12 @@ export function createTranscriber(o: Opts): Transcribe {
   const fell: Partial<Record<Track, boolean>> = {}
   /** with Parakeet: how much of an unlocked track was clearly heard in one language so far */
   const evidence: Partial<Record<Track, { language: string; ms: number }>> = {}
-  const reader: Partial<Record<Track, Engine>> = {}
+  const reader: Partial<Record<Track, Reader>> = {}
+  const nm = o.nemotron
+  const readNemotron = nm && createNemotronTranscriber(nm, { signal: o.signal, fetchFn: o.fetchFn })
+  /** tracks nemo-speech failed on twice in a row: whisper keeps them; and its failures in a row per track */
+  const nmFell: Partial<Record<Track, boolean>> = {}
+  const nmFailures: Partial<Record<Track, number>> = {}
   /** parakeet-server's failures in a row per track, and whether it ever answered in this meeting */
   const failures: Partial<Record<Track, number>> = {}
   let answered = false
@@ -261,11 +279,35 @@ export function createTranscriber(o: Opts): Transcribe {
     toldUncovered.add(language)
     try { pk.onUncovered?.(language) } catch (e) { console.error('noting a language Parakeet does not cover failed', e) }
   }
-  const route = (track: Track, language: string | undefined): Engine => {
-    const r = engineFor({ parakeet: !!pk, language, fellBack: fell[track] })
+  const route = (track: Track, language: string | undefined): Reader => {
+    const r: { engine: Reader; why: string } = nm && isMongolian(language) && !nmFell[track] ? { engine: 'nemotron', why: `Nemotron knows ${language}` } : engineFor({ parakeet: !!pk, language, fellBack: fell[track] })
     // not known yet: whisper only hears the language, nobody has the track
-    if (pk && language && reader[track] !== r.engine) { reader[track] = r.engine; try { pk.onEngine?.(track, r.engine, r.why) } catch (e) { console.error('telling who reads a track failed', e) } }
+    if ((pk || nm) && language && reader[track] !== r.engine) {
+      reader[track] = r.engine
+      try { (pk?.onEngine ?? nm?.onEngine)?.(track, r.engine, r.why) } catch (e) { console.error('telling who reads a track failed', e) }
+    }
     return r.engine
+  }
+  /**
+   * Nemotron's reading, or 'failed' when nemo-speech would not give one: whisper then reads the chunk. Two failures in a
+   * row and whisper keeps the track for the rest of the meeting.
+   */
+  const tryNemotron = async (c: Chunk): Promise<{ lines: Line[]; text: string } | 'failed'> => {
+    try {
+      const lines = await readNemotron!(c)
+      nmFailures[c.track] = 0
+      return { lines, text: joinSaid(lines.map((l) => l.text)) }
+    } catch (error) {
+      o.signal?.throwIfAborted()
+      const n = (nmFailures[c.track] = (nmFailures[c.track] ?? 0) + 1)
+      const last = n >= PARAKEET_FAILURES
+      console.warn(`ASR ${c.track}: nemo-speech failed (${error instanceof Error ? error.message : String(error)}): whisper reads this chunk${last ? ', and the track for the rest of this meeting' : ''}`)
+      if (last && !nmFell[c.track]) {
+        nmFell[c.track] = true
+        try { nm!.onFailed?.({ track: c.track, error }) } catch (e) { console.error('telling that Nemotron failed did not work', e) }
+      }
+      return 'failed'
+    }
   }
 
   const call = async (c: Chunk, language: string, partial = false, guess = !partial, target: Target = o): Promise<{ lines: Line[]; text: string; language: string; prob: number }> => {
@@ -332,6 +374,15 @@ export function createTranscriber(o: Opts): Transcribe {
   return async (c, opt) => {
     const forced = o.language?.()
     if (forced) {
+      if (route(c.track, forced) === 'nemotron') {
+        if (opt?.partial) return []
+        const n = await tryNemotron(c)
+        if (n !== 'failed') {
+          if (n.text.trim()) o.onLanguage?.(c.track, NEMOTRON_LANGUAGE_NAME, n.text.length, true)
+          return n.lines
+        }
+        route(c.track, forced)
+      }
       if (route(c.track, forced) === 'parakeet') {
         const p = opt?.partial ? await tryParakeet(c, opt) : await viaParakeet(c)
         if (p && p !== 'failed') {
@@ -356,6 +407,17 @@ export function createTranscriber(o: Opts): Transcribe {
     const had = locked[c.track]
     /** Parakeet has this track but not this chunk: whisper reads it with the language open, and the lock stays */
     let aside = false
+    if (had && route(c.track, had) === 'nemotron') {
+      // Nemotron has the track (English said on it included): no partials, and whisper does not hear it again
+      if (opt?.partial) return []
+      const n = await tryNemotron(c)
+      if (n !== 'failed') {
+        if (n.text.trim()) o.onLanguage?.(c.track, had, n.text.length, true)
+        return n.lines
+      }
+      // nemo-speech failed: whisper reads it in the locked language
+      route(c.track, had)
+    }
     if (had && route(c.track, had) === 'parakeet') {
       const p = opt?.partial ? await tryParakeet(c, opt) : await viaParakeet(c)
       if (p && p !== 'failed') {
@@ -369,7 +431,20 @@ export function createTranscriber(o: Opts): Transcribe {
     // a partial neither locks the language nor counts towards it: the finished line does
     if (opt?.partial) return (await call(c, had ?? 'auto', true, false, had ? o : hears)).lines
     let r = await call(c, aside || !had ? 'auto' : had, false, true, aside || !had ? hears : o)
-    if (pk && (aside || !had) && r.language !== 'auto' && r.text.trim()) {
+    /**
+     * Multi-language with Nemotron: whisper's small models can't tell Mongolian, so a chunk whisper hears as Mongolian,
+     * or isn't sure of, is read by Nemotron as well; mostly Cyrillic, and it is Mongolian (asr/nemotron.ts)
+     */
+    let mongolian = false
+    // (a track Parakeet has, and couldn't read this chunk of, too: someone switched to Mongolian)
+    if (nm && (!had || aside) && !nmFell[c.track] && (isMongolian(r.language) || r.prob < MIN_LOCK_PROB) && (r.text.trim() || (c.clearMs ?? c.samples.length / 16) >= GARBAGE_MIN_CLEAR_MS)) {
+      const n = await tryNemotron(c)
+      if (n !== 'failed' && n.text.trim() && cyrillicShare(n.text) >= NEMOTRON_CYRILLIC) {
+        r = { lines: n.lines, text: n.text, language: NEMOTRON_LANGUAGE_NAME, prob: Math.max(r.prob, MIN_LOCK_PROB) }
+        mongolian = true
+      }
+    }
+    if (pk && !mongolian && (aside || !had) && r.language !== 'auto' && r.text.trim()) {
       if (parakeetCovers(r.language) && !aside && r.prob >= MIN_LOCK_PROB) {
         // whisper clearly heard a language Parakeet covers: Parakeet's reading of the chunk is the better one, unless
         // it looks unsure itself (the track is not locked yet, so even a short chunk's doubt counts here)
@@ -383,7 +458,10 @@ export function createTranscriber(o: Opts): Transcribe {
       }
     }
     if (aside) {
-      if (!givesUp(c, r.language, r.prob)) {
+      // read as Mongolian counts against Parakeet like a language whisper heard it doesn't cover
+      const gave = mongolian ? watch.saw(c.track, true) : givesUp(c, r.language, r.prob)
+      if (mongolian && gave) console.warn(`ASR ${c.track}: Nemotron reads Mongolian where Parakeet could not, several chunks in a row: Parakeet leaves this track`)
+      if (!gave) {
         if (r.language !== 'auto' && r.text.trim() && !isGarbled(r.text)) o.onLanguage?.(c.track, r.language, r.text.length, true)
         return r.lines
       }
@@ -413,16 +491,16 @@ export function createTranscriber(o: Opts): Transcribe {
       const e = evidence[c.track]?.language === r.language ? evidence[c.track]! : { language: r.language, ms: 0 }
       e.ms += c.samples.length / 16
       evidence[c.track] = e
-      // without Parakeet the first clear chunk locks, as it always did
-      if (!pk || e.ms >= PARAKEET_LOCK_MS) { locked[c.track] = r.language; delete evidence[c.track]; lockedOn(c.track, r.language) }
+      // without Parakeet the first clear chunk locks, as it always did; Mongolian, heard by its script, takes 10 s like Parakeet's languages
+      if ((!pk && !mongolian) || e.ms >= PARAKEET_LOCK_MS) { locked[c.track] = r.language; delete evidence[c.track]; lockedOn(c.track, r.language) }
     }
     return r.lines
   }
 
   /** a track is locked on a language: with Parakeet, that says who reads it from here on */
   function lockedOn(track: Track, language: string) {
-    if (!pk) return
-    watch.reset(track)
+    if (!pk && !nm) return
+    if (pk) watch.reset(track)
     if (route(track, language) === 'whisper' && !parakeetCovers(language)) uncovered(language)
   }
 }

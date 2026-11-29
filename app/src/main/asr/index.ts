@@ -337,10 +337,15 @@ export function hookTranscription(p: {
         // the small whisper, where the main one is a bigger model: on the processor on Windows and Linux (it is tiny, and the graphics card stays the main whisper's)
         const lidSrv = pk && pk.lid !== model ? serverFor(pk.lid, pidBeside('whisper-server-lid.pid'), p.server, { slot: 'lid', keepCpu: process.platform !== 'darwin' }) : undefined
         pkSrv?.resetBudget(); lidSrv?.resetBudget()
+        // Multi-language: Nemotron, where set up, for tracks that turn out Mongolian; started only when a chunk needs it
+        const nmSetup = !told ? p.nemotron?.() ?? undefined : undefined
+        const nmSrv = nmSetup && serverFor(nmSetup.model, pidBeside('nemo-speech.pid'), p.server, { slot: 'nemotron', binary: nmSetup.binary })
+        nmSrv?.resetBudget()
+        const andNemotron = nmSetup ? `; Nemotron (${basename(nmSetup.model)}) reads what turns out Mongolian` : ''
         // which engine and why, for reports: the kill switch, Parakeet not there yet, or who reads what
         console.info('ASR', `${later ? 'a saved recording' : 'meeting start'}: ${!pk ? `whisper (${basename(model)}) reads every language: ${p.parakeetOff?.() ?? (parakeetTrouble && `parakeet-server failed earlier (${parakeetTrouble}); it is tried again when Yogurt is next started`) ?? 'Parakeet is not in use on this computer (not downloaded and checked yet, or too slow here)'}`
           : told ? (parakeetCovers(told) ? `Parakeet (${basename(pk.model)}) reads both tracks, the language is given as ${told}; whisper (${basename(model)}) stands by` : `whisper (${basename(model)}) reads both tracks: Parakeet does not know ${told}`)
-          : `Multi-language: whisper (${basename(pk.lid)}) hears each track's language first, then Parakeet (${basename(pk.model)}) reads the languages it covers and whisper (${basename(model)}) the rest`}`)
+          : `Multi-language: whisper (${basename(pk.lid)}) hears each track's language first, then Parakeet (${basename(pk.model)}) reads the languages it covers and whisper (${basename(model)}) the rest`}${andNemotron}`)
         // the models take a few seconds to load: start now, so the first chunk does not wait for them (not for a meeting read after it ends)
         if (liveOff) { /* nothing to warm up: the recording is read after the meeting */ }
         else if (!pk) { if (later || !p.afterMeeting?.()) srv.url().catch((e) => console.error('whisper-server did not start', e)) }
@@ -388,6 +393,16 @@ export function hookTranscription(p: {
         }
         // parakeet-server that can't be brought back pauses nothing: the transcriber hands its chunks, then its track, to whisper
         const pkTarget = pkSrv && { ...beside(pkSrv, 'parakeet-server'), recover: (reason: 'gone' | 'timeout', used?: string) => recoverer(pkSrv, { slow: () => { if (!later && pkSrv.tooSlow) pauseLive('parakeet-server on the processor is slower than the audio') } })(reason, used) }
+        /** who reads a track and why, for reports */
+        const onEngine = (track: Track, engine: string, why: string) => {
+          console.info('ASR', `${track}: ${engine === 'parakeet' ? 'Parakeet' : engine === 'nemotron' ? 'Nemotron' : 'whisper'} reads this track: ${why}`)
+          // the small whisper is all there is yet: this meeting is read again once the bigger one is in
+          if (engine === 'whisper' && !later && pk && pk.lid === model) { try { p.weakWhisper?.(id) } catch (e) { console.error('noting a meeting to read again failed', e) } }
+          // whisper can't keep up live on this computer (the speed check): the track's meeting is read from its recording
+          if (engine === 'whisper' && !later && p.afterMeeting?.()) pauseLive(`whisper reads the ${track} track (${why}) and can't keep up live on this computer`)
+        }
+        const nemotron = nmSrv && { ...beside(nmSrv, 'nemo-speech'), onEngine,
+          onFailed: (f: { track: Track; error: unknown }) => console.warn('ASR', `${f.track}: nemo-speech failed twice in a row (${f.error instanceof Error ? f.error.message : String(f.error)}): whisper reads this track for the rest of the meeting`) }
         const parakeet = pkTarget && {
           ...pkTarget, ...(lidSrv ? { lid: beside(lidSrv, 'whisper-server') } : {}),
           onFailed: (f: { track: Track; error: unknown; never: boolean }) => {
@@ -395,16 +410,10 @@ export function hookTranscription(p: {
             if (f.never && !parakeetTrouble) { parakeetTrouble = why; console.warn('ASR', `parakeet-server never answered in this meeting (${why}): the next meetings start on whisper, and it is tried again when Yogurt is next started`) }
             try { p.wantWhisper?.() } catch (e) { console.error('asking for the bigger whisper failed', e) }
           },
-          onEngine: (track: Track, engine: string, why: string) => {
-            console.info('ASR', `${track}: ${engine === 'parakeet' ? 'Parakeet' : 'whisper'} reads this track: ${why}`)
-            // the small whisper is all there is yet: this meeting is read again once the bigger one is in
-            if (engine === 'whisper' && !later && pk!.lid === model) { try { p.weakWhisper?.(id) } catch (e) { console.error('noting a meeting to read again failed', e) } }
-            // whisper can't keep up live on this computer (the speed check): the track's meeting is read from its recording
-            if (engine === 'whisper' && !later && p.afterMeeting?.()) pauseLive(`whisper reads the ${track} track (${why}) and can't keep up live on this computer`)
-          },
+          onEngine,
           onUncovered: (language: string) => { try { p.uncovered?.(language) } catch (e) { console.error('noting a language Parakeet does not cover failed', e) } },
         }
-        transcribe = createTranscriber({ ...(parakeet ? { parakeet } : {}), url: () => srv.url(), recover: (reason, used) => recoverer(srv, { slow: tooSlow, gaveUp })(reason, used),
+        transcribe = createTranscriber({ ...(parakeet ? { parakeet } : {}), ...(nemotron ? { nemotron } : {}), url: () => srv.url(), recover: (reason, used) => recoverer(srv, { slow: tooSlow, gaveUp })(reason, used),
           // a saved recording has no hurry: on the processor a request may take 10 times its audio
           timeoutMs: (n) => (later && srv.cpuOnly ? Math.max(srv.timeoutMs(n), Math.round((n / 16) * 10)) : srv.timeoutMs(n)),
           onTimed: (n, ms, used) => { srv.timed(n, ms, used); tooSlow() },

@@ -82,6 +82,18 @@ describe('a meeting in Mongolian', () => {
     expect(h.warns).not.toContain('live-paused')
     await h.end(m)
   })
+  it('Multi-language: Nemotron is there for tracks that turn out Mongolian, and not started until one does', async () => {
+    const log = asrLog()
+    try {
+      const h = hooks({ spoken: 'multi', nemotron: true, parakeet: true })
+      const m = meeting()
+      h.begin(m)
+      expect(h.s.made.map((x) => x.model)).toContain(NEMO)
+      expect(h.s.urls(NEMO)).toBe(0)
+      expect(log.lines().join('\n')).toMatch(/Multi-language: .*; Nemotron \(nemotron-asr-streaming-mn-pilot\.f16\.gguf\) reads what turns out Mongolian/)
+      await h.end(m)
+    } finally { log.restore() }
+  })
   it('English with Nemotron set up: Nemotron is not used', async () => {
     const h = hooks({ spoken: 'en', nemotron: true })
     const m = meeting()

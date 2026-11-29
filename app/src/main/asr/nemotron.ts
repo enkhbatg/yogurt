@@ -83,3 +83,23 @@ export function nemotronSegments(a: NemotronAnswer, seconds: number): HeardSegme
   }
   return out
 }
+
+/** whisper's name for Mongolian, its code, or a locale of it */
+export const isMongolian = (language: string | null | undefined): boolean => {
+  const l = (language ?? '').trim().toLowerCase()
+  return l === NEMOTRON_LANGUAGE_NAME || l.split(/[-_]/)[0] === 'mn'
+}
+
+/** how much of a text's letters are Cyrillic (0 with no letters) */
+export function cyrillicShare(text: string): number {
+  const letters = text.match(/\p{L}/gu) ?? []
+  if (!letters.length) return 0
+  return letters.filter((ch) => /\p{Script=Cyrillic}/u.test(ch)).length / letters.length
+}
+/**
+ * Multi-language: whisper's small models can't tell Mongolian (a radio clip came out "persian", 0.25, with no words),
+ * so a chunk whisper is unsure of is read by Nemotron as well, and it is Mongolian when that reading is at least this
+ * Cyrillic. Nemotron writes English it hears in Latin, so a Mongolian sentence with English in it still counts, and an
+ * English one does not. (Russian and the like are heard by whisper itself, sure of them, and never get here.)
+ */
+export const NEMOTRON_CYRILLIC = 0.3

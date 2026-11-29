@@ -4,17 +4,18 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 /**
- * A Mongolian recording uploaded with Mongolian picked is read by Nemotron, in the real app (not fake mode). Opt-in:
- * YOGURT_NEMO_SPEECH, YOGURT_NEMOTRON_MODEL, YOGURT_NEMOTRON_CLIP (a wav of Mongolian speech) and YOGURT_MODELS_DIR
+ * A Mongolian recording uploaded is read by Nemotron, in the real app (not fake mode): with Mongolian picked, and with
+ * Multi-language, where whisper can't tell Mongolian and Nemotron's Cyrillic does. Opt-in: YOGURT_NEMO_SPEECH,
+ * YOGURT_NEMOTRON_MODEL, YOGURT_NEMOTRON_CLIP (a wav of Mongolian speech, English in it or not) and YOGURT_MODELS_DIR
  * (a folder with the speech and notes models already in, so nothing is downloaded). Skipped otherwise, as in CI.
  */
 const { YOGURT_NEMO_SPEECH, YOGURT_NEMOTRON_MODEL, YOGURT_NEMOTRON_CLIP: clip, YOGURT_MODELS_DIR } = process.env
 test.skip(!(YOGURT_NEMO_SPEECH && YOGURT_NEMOTRON_MODEL && clip && YOGURT_MODELS_DIR), 'needs nemo-speech, the Nemotron GGUF, a Mongolian clip and a models folder')
 
-test('an uploaded Mongolian recording is transcribed by Nemotron', async () => {
-  test.setTimeout(240_000)
-  const dir = mkdtempSync(join(tmpdir(), 'yogurt-nemotron-'))
-  writeFileSync(join(dir, 'settings.json'), JSON.stringify({ spoken: 'mn', introSeen: true, welcomed: true }))
+/** uploads the clip with this spoken language and gives the log once Cyrillic shows in the transcript */
+async function upload(spoken: 'mn' | 'multi'): Promise<string> {
+  const dir = mkdtempSync(join(tmpdir(), `yogurt-nemotron-${spoken}-`))
+  writeFileSync(join(dir, 'settings.json'), JSON.stringify({ spoken, introSeen: true, welcomed: true }))
   const env = { ...process.env, YOGURT_USER_DATA: dir }
   delete (env as Record<string, string | undefined>).YOGURT_FAKE
   const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env })
@@ -24,9 +25,19 @@ test('an uploaded Mongolian recording is transcribed by Nemotron', async () => {
     await page.getByTestId('recording-choices').click({ timeout: 60_000 })
     await page.getByTestId('recording-upload').click()
     await page.getByRole('button', { name: 'Transcribe' }).click()
-    // Cyrillic only Mongolian has (ө, ү), or any Cyrillic word at all: whisper told "mn" would write Latin gibberish here less often, so the log says who read it
     await expect(page.getByText(/[А-Яа-яӨөҮүЁё]{3,}/).first()).toBeVisible({ timeout: 180_000 })
-    const log = readFileSync(join(dir, 'logs', 'main.log'), 'utf8')
-    expect(log).toMatch(/a saved recording: Nemotron \(nemotron-asr-streaming-mn-pilot\.f16\.gguf\) reads both tracks in Mongolian/)
+    return readFileSync(join(dir, 'logs', 'main.log'), 'utf8')
   } finally { await app.close() }
+}
+
+test('Mongolian picked: an uploaded recording is transcribed by Nemotron', async () => {
+  test.setTimeout(240_000)
+  expect(await upload('mn')).toMatch(/a saved recording: Nemotron \(nemotron-asr-streaming-mn-pilot\.f16\.gguf\) reads both tracks in Mongolian/)
+})
+
+test('Multi-language: whisper is unsure of it, Nemotron reads it in Cyrillic, and the track is Nemotron\'s', async () => {
+  test.setTimeout(240_000)
+  const log = await upload('multi')
+  expect(log).toMatch(/a saved recording: Multi-language: .*; Nemotron \(nemotron-asr-streaming-mn-pilot\.f16\.gguf\) reads what turns out Mongolian/)
+  expect(log).toMatch(/Nemotron reads this track: Nemotron knows mongolian/)
 })
