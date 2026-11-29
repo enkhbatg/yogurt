@@ -42,6 +42,11 @@ export type SetupDeps = {
   speed?: SpeedDeps
   /** Parakeet for the languages it covers (asr/parakeet.ts); left out: whisper only, as before it existed */
   parakeet?: ParakeetDeps
+  /**
+   * false: no notes model and no embedding model are downloaded (settings.json "localNotes": false); Yogurt records
+   * and transcribes only. Read at each start. Left out: on, as always.
+   */
+  localNotes?: () => boolean
 }
 
 export type ParakeetDeps = {
@@ -158,7 +163,7 @@ export class SetupController {
   }
 
   downloadUpgrade() {
-    if (!this.backgroundItem || this.upgradeChange || this.upgradeAbort || this.paths?.recommendedLlm) return
+    if (!this.backgroundItem || this.upgradeChange || this.upgradeAbort || this.paths?.recommendedLlm || this.deps.localNotes?.() === false) return
     this.deps.upgradePreference?.save(false)
     this.set({ ...this._state, notesUpgradeSkipped: false, notesUpgradePending: true, notesUpgradeError: undefined })
     if (this.notesPath()) void this.startBackground(this.backgroundItem)
@@ -351,7 +356,8 @@ export class SetupController {
       const waitFor: Item[] = pkFirst ? [pk.item, pk.lid] : [macHas ?? asrItem(speed ? keep ?? candidates[0] : asr.model), ...(keepMulti ? [asrItem(keepMulti)] : [])]
       const total = waitFor.reduce((n, i) => n + i.bytes, 0)
       // room for the first notes model too, so it never runs out of disk after ready
-      await this.checkDisk([...waitFor, ...(hasUpgrade ? [] : [starterItem]), embedItem])
+      const notesOn = this.deps.localNotes?.() ?? true
+      await this.checkDisk([...waitFor, ...(notesOn ? [...(hasUpgrade ? [] : [starterItem]), embedItem] : [])])
 
       let done = 0
       const report = (item: Item, fraction: number) => this.set({ phase: 'downloading', fraction: Math.min(1, (done + item.bytes * fraction) / total) })
@@ -441,12 +447,14 @@ export class SetupController {
       if (pk && existing && !parakeet.parakeet && here(pk.item) && here(pk.lid) && (!pk.deps.measure || (speed ? parakeetKeepsUp(pkRtf) : this.tested(pk.item)))) parakeet = { parakeet: pathOf(pk.item), lid: pathOf(pk.lid) }
       this.paths = { asr: asrPath, ...how, ...multi, ...(smallerAsr.length ? { smallerAsr } : {}), ...parakeet }
       console.info('ASR', parakeet.parakeet ? `Parakeet reads the languages it covers, whisper (${basename(asrPath)}) the rest` : `whisper (${basename(asrPath)}) reads every language`)
-      if (hasUpgrade) {
+      if (hasUpgrade && notesOn) {
         this.paths.recommendedLlm = join(bigger!.dir, bigger!.fileName)
         if (isVerified(starterItem.dir, starterItem.fileName, this.sha(starterItem))) this.paths.llm = join(starterItem.dir, starterItem.fileName)
       }
-      this.set({ phase: 'ready', fraction: 1, notesUpgradeBytes: bigger?.bytes, notesUpgradeSkipped: skipped, notesUpgradeInstalled: hasUpgrade })
-      this.startNotes(starterItem, embedItem)
+      // with local notes off there is no bigger notes model to offer either
+      this.set({ phase: 'ready', fraction: 1, notesUpgradeBytes: notesOn ? bigger?.bytes : undefined, notesUpgradeSkipped: skipped, notesUpgradeInstalled: hasUpgrade && notesOn })
+      if (notesOn) this.startNotes(starterItem, embedItem)
+      else console.info('NOTES', 'local notes are turned off ("localNotes": false): no notes or embedding model is downloaded, and no notes are written')
       if (pk) this.startSpeech({ pk, existing, speed, key, pkRtf, whisperTimed, candidates, asrItem, hw, big: asrItem(asr.model) })
     } catch (err) {
       console.error('setup failed', err)

@@ -45,6 +45,8 @@ export function hookNotes(p: {
   peopleRewriteMs?: number
   /** the person's own name, so the invite's other person is known */
   me?: () => string
+  /** settings.json "localNotes": false: no notes model here, so none are written (the meeting is still finished) */
+  off?: () => boolean
 }) {
   const stopped = new Set<string>()
   const stopping = new Map<string, Promise<void>>()
@@ -228,6 +230,8 @@ export function hookNotes(p: {
   const queueWrite = (id: string, note?: string, allowPartial = false) => {
     const meeting = p.store.meeting(id)
     if (meeting?.transcriptionPending && (meeting.transcriptionState || meeting.source==='audio-file') && !allowPartial) return Promise.resolve()
+    // no notes model: nothing would ever take the job, so the meeting is just finished
+    if (p.off?.()) { if (meeting) finish(meeting, 'idle'); return Promise.resolve() }
     console.info('NOTES', `queued the notes of ${id}`)
     stopped.delete(id)
     set(id, 'waiting')
@@ -238,7 +242,7 @@ export function hookNotes(p: {
   const afterStop = new Map<string, Promise<void>>()
   p.onStop((m) => {
     stopped.delete(m.id)
-    set(m.id, 'waiting')
+    if (!p.off?.()) set(m.id, 'waiting')
     const done = Promise.resolve().then(async () => {
       await p.transcribed(m.id)
       // the names from the call are quick; a stuck pass never holds the notes back for long
