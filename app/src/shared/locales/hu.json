@@ -813,5 +813,17 @@
   "Mongolian": "Mongol",
   "Read by Nemotron where it is set up": "A Nemotron olvassa, ahol be van állítva",
   "Transcribe during the meeting": "Átírás a megbeszélés alatt",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Kapcsold ki, hogy hűvös maradjon a géped: a Yogurt csak rögzít, és a megbeszélés után írja meg az átiratot."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Kapcsold ki, hogy hűvös maradjon a géped: a Yogurt csak rögzít, és a megbeszélés után írja meg az átiratot.",
+  "Models": "Modellek",
+  "English speech": "Angol beszéd",
+  "Mongolian speech": "Mongol beszéd",
+  "Language detection and fallback": "Nyelvfelismerés és tartalék",
+  "Notes and Ask": "Jegyzetek és Kérdezés",
+  "In use": "Használatban",
+  "Standby": "Készenlétben",
+  "Running now": "Most fut",
+  "Nemotron is not set up on this computer.": "A Nemotron nincs beállítva ezen a gépen.",
+  "Switch to light theme": "Váltás világos témára",
+  "Switch to dark theme": "Váltás sötét témára",
+  "No notes model is downloaded.": "Nem töltődik le jegyzetmodell."
 }

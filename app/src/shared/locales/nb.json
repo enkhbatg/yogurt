@@ -825,5 +825,17 @@
   "Mongolian": "Mongolsk",
   "Read by Nemotron where it is set up": "Leses av Nemotron der den er satt opp",
   "Transcribe during the meeting": "Transkriber under møtet",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Slå av for å holde datamaskinen kjølig: Yogurt tar bare opp, og skriver transkripsjonen når møtet er ferdig."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Slå av for å holde datamaskinen kjølig: Yogurt tar bare opp, og skriver transkripsjonen når møtet er ferdig.",
+  "Models": "Modeller",
+  "English speech": "Engelsk tale",
+  "Mongolian speech": "Mongolsk tale",
+  "Language detection and fallback": "Språkgjenkjenning og reserve",
+  "Notes and Ask": "Notater og Spør",
+  "In use": "I bruk",
+  "Standby": "I reserve",
+  "Running now": "Kjører nå",
+  "Nemotron is not set up on this computer.": "Nemotron er ikke satt opp på denne datamaskinen.",
+  "Switch to light theme": "Bytt til lyst tema",
+  "Switch to dark theme": "Bytt til mørkt tema",
+  "No notes model is downloaded.": "Ingen notatmodell lastes ned."
 }

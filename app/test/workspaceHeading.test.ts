@@ -21,7 +21,11 @@ it('uses plain page titles and always reserves both history controls', () => {
     expect(heading(route)).toContain(`>${label}</span>`)
     expect(heading(route)).toContain('data-testid="nav-back"')
     expect(heading(route)).toContain('data-testid="nav-forward"')
-    expect((heading(route).match(/<svg/g) ?? []).length).toBe(2)
+    // the history controls' two chevrons, and no page icon beside the title (the light/dark switch is its own control)
+    const withoutTheme = heading(route).replace(/<button[^>]*data-testid="theme-toggle"[\s\S]*?<\/button>/, '')
+    expect((withoutTheme.match(/<svg/g) ?? []).length).toBe(2)
+    expect(heading(route)).toContain('data-testid="theme-toggle"')
+    expect(heading(route)).toContain('aria-label="Switch to dark theme"')
     expect(heading(route)).not.toContain('data-icon="House"')
   }
 })

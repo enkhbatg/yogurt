@@ -844,5 +844,17 @@
   "Mongolian": "Mongolo",
   "Read by Nemotron where it is set up": "Letto da Nemotron dove è configurato",
   "Transcribe during the meeting": "Trascrivi durante la riunione",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Disattiva per non far scaldare il computer: Yogurt registra soltanto e scrive la trascrizione al termine della riunione."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Disattiva per non far scaldare il computer: Yogurt registra soltanto e scrive la trascrizione al termine della riunione.",
+  "Models": "Modelli",
+  "English speech": "Voce in inglese",
+  "Mongolian speech": "Voce in mongolo",
+  "Language detection and fallback": "Rilevamento lingua e riserva",
+  "Notes and Ask": "Note e Chiedi",
+  "In use": "In uso",
+  "Standby": "In attesa",
+  "Running now": "In esecuzione",
+  "Nemotron is not set up on this computer.": "Nemotron non è configurato su questo computer.",
+  "Switch to light theme": "Passa al tema chiaro",
+  "Switch to dark theme": "Passa al tema scuro",
+  "No notes model is downloaded.": "Non viene scaricato alcun modello per le note."
 }

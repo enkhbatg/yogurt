@@ -706,3 +706,6 @@
   .corner-mark { forced-color-adjust:none;background:CanvasText; }
   .corner-badge,.corner-row-dot { forced-color-adjust:none;background:Highlight; }
 }
+/* The light/dark switch sits at the toolbar's end, after a page's own actions. */
+.workspace-theme-toggle { margin-inline-start:auto;color:var(--muted); }
+.workspace-theme-toggle:hover:not(:disabled) { color:var(--ink); }

@@ -276,6 +276,7 @@ const api: YogurtApi = {
     setName: (name) => ipcRenderer.invoke('settings:name', name),
     setStopWhenCallEnds: (on) => ipcRenderer.invoke('settings:auto-stop', on),
     setLiveTranscription: (on) => ipcRenderer.invoke('settings:live-transcription', on),
+    models: () => ipcRenderer.invoke('settings:models'),
     setIncludeRecordingCredit: (on) => ipcRenderer.invoke('settings:recording-credit', on),
     setRecordingReminder: (on) => ipcRenderer.invoke('settings:recording-reminder', on),
     setKeepRecordings: (on) => ipcRenderer.invoke('settings:keep-recordings', on),

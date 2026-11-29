@@ -842,5 +842,17 @@
   "Mongolian": "Mongolă",
   "Read by Nemotron where it is set up": "Citit de Nemotron acolo unde este configurat",
   "Transcribe during the meeting": "Transcrie în timpul întâlnirii",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Dezactivează ca să nu se încălzească computerul: Yogurt doar înregistrează și scrie transcrierea după ce se termină întâlnirea."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Dezactivează ca să nu se încălzească computerul: Yogurt doar înregistrează și scrie transcrierea după ce se termină întâlnirea.",
+  "Models": "Modele",
+  "English speech": "Vorbire în engleză",
+  "Mongolian speech": "Vorbire în mongolă",
+  "Language detection and fallback": "Detectarea limbii și rezervă",
+  "Notes and Ask": "Note și Întreabă",
+  "In use": "În uz",
+  "Standby": "În așteptare",
+  "Running now": "Rulează acum",
+  "Nemotron is not set up on this computer.": "Nemotron nu este configurat pe acest computer.",
+  "Switch to light theme": "Treci la tema luminoasă",
+  "Switch to dark theme": "Treci la tema întunecată",
+  "No notes model is downloaded.": "Nu se descarcă niciun model pentru note."
 }

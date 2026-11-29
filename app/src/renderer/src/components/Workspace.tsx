@@ -17,6 +17,7 @@ import { FoldersNav } from './FoldersNav'
 import { FinishSetup } from './FinishSetup'
 import { NotesSetup } from './NotesSetup'
 import { CornerMenu } from './CornerMenu'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Workspace({ route, meeting, folders, go, back, forward, search, shortcuts, dismissDialogs, collapsed, sidebarMotion, toggleSidebar, children }: {
   meeting?: Pick<MeetingView, 'id' | 'title'>
@@ -131,6 +132,7 @@ export function Workspace({ route, meeting, folders, go, back, forward, search, 
       </button>}
       <div id="workspace-actions" className="workspace-toolbar-actions" />
       <div id="workspace-agenda-actions" className="workspace-toolbar-actions" />
+      <ThemeToggle />
       </header>
       <WorkspaceFolders value={folders}>{children}</WorkspaceFolders>
       <AudioUploadHost />

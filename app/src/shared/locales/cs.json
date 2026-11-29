@@ -856,5 +856,17 @@
   "Mongolian": "Mongolština",
   "Read by Nemotron where it is set up": "Přepisuje Nemotron, kde je nastavený",
   "Transcribe during the meeting": "Přepisovat během schůzky",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Vypněte, aby počítač zůstal chladný: Yogurt jen nahrává a přepis napíše po skončení schůzky."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Vypněte, aby počítač zůstal chladný: Yogurt jen nahrává a přepis napíše po skončení schůzky.",
+  "Models": "Modely",
+  "English speech": "Angličtina",
+  "Mongolian speech": "Mongolština",
+  "Language detection and fallback": "Rozpoznání jazyka a záloha",
+  "Notes and Ask": "Poznámky a Ask",
+  "In use": "Používá se",
+  "Standby": "V záloze",
+  "Running now": "Právě běží",
+  "Nemotron is not set up on this computer.": "Nemotron není na tomto počítači nastavený.",
+  "Switch to light theme": "Přepnout na světlý vzhled",
+  "Switch to dark theme": "Přepnout na tmavý vzhled",
+  "No notes model is downloaded.": "Nestahuje se žádný model poznámek."
 }

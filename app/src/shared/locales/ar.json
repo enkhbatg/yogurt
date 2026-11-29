@@ -881,5 +881,17 @@
   "Mongolian": "المنغولية",
   "Read by Nemotron where it is set up": "يقرأها Nemotron حيث يكون مُعدًّا",
   "Transcribe during the meeting": "النسخ أثناء الاجتماع",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "أوقفه لإبقاء حاسوبك باردًا: يسجّل Yogurt فقط، ويكتب النص بعد انتهاء الاجتماع."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "أوقفه لإبقاء حاسوبك باردًا: يسجّل Yogurt فقط، ويكتب النص بعد انتهاء الاجتماع.",
+  "Models": "النماذج",
+  "English speech": "الكلام بالإنجليزية",
+  "Mongolian speech": "الكلام بالمنغولية",
+  "Language detection and fallback": "اكتشاف اللغة والاحتياط",
+  "Notes and Ask": "الملاحظات واسأل",
+  "In use": "قيد الاستخدام",
+  "Standby": "احتياطي",
+  "Running now": "يعمل الآن",
+  "Nemotron is not set up on this computer.": "Nemotron غير مُعدّ على هذا الحاسوب.",
+  "Switch to light theme": "التبديل إلى المظهر الفاتح",
+  "Switch to dark theme": "التبديل إلى المظهر الداكن",
+  "No notes model is downloaded.": "لا يُنزَّل نموذج للملاحظات."
 }

@@ -126,6 +126,8 @@ let parakeetTrouble: string | null = null
 /** for tests */
 export const forgetParakeetTrouble = (): void => { parakeetTrouble = null }
 const servers = new Map<Slot, { srv: WhisperServer; key: string }>()
+/** the models a speech server has loaded right now (Settings → Models) */
+export const runningSpeechModels = (): string[] => [...servers.values()].filter((s) => s.srv.running).map((s) => s.key.split('|')[0])
 const sessions = new Map<string, Session>()
 /** Unknown, stale or paused input is not evidence that a conversation ended. */
 export function liveSilentMs(id: string, now = Date.now()): number {

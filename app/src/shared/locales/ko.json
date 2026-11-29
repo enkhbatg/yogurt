@@ -783,5 +783,17 @@
   "Mongolian": "몽골어",
   "Read by Nemotron where it is set up": "Nemotron이 설정된 경우 Nemotron이 받아씁니다",
   "Transcribe during the meeting": "회의 중 받아쓰기",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "컴퓨터가 뜨거워지지 않도록 끄세요. Yogurt는 녹음만 하고, 회의가 끝난 뒤 녹취록을 작성합니다."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "컴퓨터가 뜨거워지지 않도록 끄세요. Yogurt는 녹음만 하고, 회의가 끝난 뒤 녹취록을 작성합니다.",
+  "Models": "모델",
+  "English speech": "영어 음성",
+  "Mongolian speech": "몽골어 음성",
+  "Language detection and fallback": "언어 감지 및 대체",
+  "Notes and Ask": "메모 및 질문",
+  "In use": "사용 중",
+  "Standby": "대기 중",
+  "Running now": "지금 실행 중",
+  "Nemotron is not set up on this computer.": "이 컴퓨터에 Nemotron이 설정되어 있지 않습니다.",
+  "Switch to light theme": "밝은 테마로 전환",
+  "Switch to dark theme": "어두운 테마로 전환",
+  "No notes model is downloaded.": "메모 모델을 내려받지 않습니다."
 }

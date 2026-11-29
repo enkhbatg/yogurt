@@ -456,3 +456,5 @@
 .ob-actions > .calendar-link-form { flex:1;max-width:400px; }
 .calendar-link-actions { display:flex;align-items:center;gap:8px;margin-top:8px; }
 .ob-actions > .calendar-link-form .calendar-link-input { height:36px;border-radius:9px;font-size:13px; }
+/* Settings → Models: a model loaded right now reads in the accent, beside its quiet status */
+.settings-permission-status[data-tone=live] { color:var(--accent);background:var(--accent-soft); }

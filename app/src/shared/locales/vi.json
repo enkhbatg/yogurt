@@ -783,5 +783,17 @@
   "Mongolian": "Tiếng Mông Cổ",
   "Read by Nemotron where it is set up": "Do Nemotron đọc nếu đã được thiết lập",
   "Transcribe during the meeting": "Chép lời trong cuộc họp",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Tắt để máy tính không bị nóng: Yogurt chỉ ghi âm và viết bản chép lời sau khi cuộc họp kết thúc."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Tắt để máy tính không bị nóng: Yogurt chỉ ghi âm và viết bản chép lời sau khi cuộc họp kết thúc.",
+  "Models": "Mô hình",
+  "English speech": "Giọng nói tiếng Anh",
+  "Mongolian speech": "Giọng nói tiếng Mông Cổ",
+  "Language detection and fallback": "Nhận diện ngôn ngữ và dự phòng",
+  "Notes and Ask": "Ghi chú và Hỏi",
+  "In use": "Đang dùng",
+  "Standby": "Chờ sẵn",
+  "Running now": "Đang chạy",
+  "Nemotron is not set up on this computer.": "Nemotron chưa được thiết lập trên máy tính này.",
+  "Switch to light theme": "Chuyển sang giao diện sáng",
+  "Switch to dark theme": "Chuyển sang giao diện tối",
+  "No notes model is downloaded.": "Không tải mô hình ghi chú."
 }

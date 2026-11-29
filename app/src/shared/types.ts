@@ -22,6 +22,11 @@ export type MissingPermission = { kind: PermissionKind; status: Access; essentia
 export type DeleteRecordingResult = 'deleted' | 'missing' | 'recording' | 'not-transcribed' | 'kept' | 'failed'
 
 export type Theme = 'light' | 'dark' | 'system'
+/** Settings → Models: one job a model does (main/modelsView.ts) */
+export type ModelRole = 'english' | 'mongolian' | 'detection' | 'notes'
+/** in use for the spoken language picked; standby for another one or a stretch the one in use can't read */
+export type ModelStatus = 'in-use' | 'standby' | 'off' | 'not-set-up'
+export type ModelInfo = { role: ModelRole; /** as people know it; null: none here */ name: string | null; bytes: number | null; status: ModelStatus; /** loaded and reading now */ running: boolean }
 export type AppVisibility = 'both' | 'menu-bar' | 'dock'
 /** The capture has stopped, but its final database state may still need an explicit retry. */
 export type MeetingView = Meeting & { stopSavePending?: true; paused?: true }
@@ -319,6 +324,8 @@ export type YogurtApi = {
     setAppVisibility(choice: AppVisibility): Promise<void>
     setStopWhenCallEnds(on: boolean): Promise<void>
     setLiveTranscription(on: boolean): Promise<void>
+    /** which model reads what, and which runs now (Settings → Models) */
+    models(): Promise<ModelInfo[]>
     setRecordingReminder(on: boolean): Promise<void>
     setIncludeRecordingCredit(on: boolean): Promise<void>
     setKeepRecordings(on: boolean): Promise<void>

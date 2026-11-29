@@ -853,5 +853,17 @@
   "Mongolian": "Монгольский",
   "Read by Nemotron where it is set up": "Распознаёт Nemotron, если он настроен",
   "Transcribe during the meeting": "Расшифровывать во время встречи",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Отключите, чтобы компьютер не нагревался: Yogurt только записывает, а расшифровку делает после встречи."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Отключите, чтобы компьютер не нагревался: Yogurt только записывает, а расшифровку делает после встречи.",
+  "Models": "Модели",
+  "English speech": "Английская речь",
+  "Mongolian speech": "Монгольская речь",
+  "Language detection and fallback": "Определение языка и запасной",
+  "Notes and Ask": "Заметки и вопросы",
+  "In use": "Используется",
+  "Standby": "В резерве",
+  "Running now": "Работает сейчас",
+  "Nemotron is not set up on this computer.": "Nemotron не настроен на этом компьютере.",
+  "Switch to light theme": "Переключить на светлую тему",
+  "Switch to dark theme": "Переключить на тёмную тему",
+  "No notes model is downloaded.": "Модель заметок не загружается."
 }

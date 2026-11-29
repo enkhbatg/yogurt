@@ -783,5 +783,17 @@
   "Mongolian": "Bahasa Mongolia",
   "Read by Nemotron where it is set up": "Dibaca oleh Nemotron jika sudah disiapkan",
   "Transcribe during the meeting": "Transkripsikan selama rapat",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Matikan agar komputer tetap dingin: Yogurt hanya merekam, dan menulis transkrip setelah rapat selesai."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Matikan agar komputer tetap dingin: Yogurt hanya merekam, dan menulis transkrip setelah rapat selesai.",
+  "Models": "Model",
+  "English speech": "Ucapan bahasa Inggris",
+  "Mongolian speech": "Ucapan bahasa Mongolia",
+  "Language detection and fallback": "Deteksi bahasa dan cadangan",
+  "Notes and Ask": "Catatan dan Tanya",
+  "In use": "Digunakan",
+  "Standby": "Siaga",
+  "Running now": "Berjalan sekarang",
+  "Nemotron is not set up on this computer.": "Nemotron belum disiapkan di komputer ini.",
+  "Switch to light theme": "Beralih ke tema terang",
+  "Switch to dark theme": "Beralih ke tema gelap",
+  "No notes model is downloaded.": "Tidak ada model catatan yang diunduh."
 }

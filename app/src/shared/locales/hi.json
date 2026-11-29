@@ -813,5 +813,17 @@
   "Mongolian": "मंगोलियाई",
   "Read by Nemotron where it is set up": "जहाँ सेट अप हो, वहाँ Nemotron पढ़ता है",
   "Transcribe during the meeting": "मीटिंग के दौरान ट्रांसक्राइब करें",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "कंप्यूटर ठंडा रखने के लिए बंद करें: Yogurt सिर्फ़ रिकॉर्ड करता है, और मीटिंग खत्म होने के बाद ट्रांसक्रिप्ट लिखता है।"
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "कंप्यूटर ठंडा रखने के लिए बंद करें: Yogurt सिर्फ़ रिकॉर्ड करता है, और मीटिंग खत्म होने के बाद ट्रांसक्रिप्ट लिखता है।",
+  "Models": "मॉडल",
+  "English speech": "अंग्रेज़ी बोली",
+  "Mongolian speech": "मंगोलियाई बोली",
+  "Language detection and fallback": "भाषा पहचान और बैकअप",
+  "Notes and Ask": "नोट्स और पूछें",
+  "In use": "उपयोग में",
+  "Standby": "स्टैंडबाय",
+  "Running now": "अभी चल रहा है",
+  "Nemotron is not set up on this computer.": "इस कंप्यूटर पर Nemotron सेट अप नहीं है।",
+  "Switch to light theme": "लाइट थीम पर जाएँ",
+  "Switch to dark theme": "डार्क थीम पर जाएँ",
+  "No notes model is downloaded.": "कोई नोट्स मॉडल डाउनलोड नहीं होता।"
 }

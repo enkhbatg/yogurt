@@ -831,5 +831,17 @@
   "Mongolian": "Mongolia",
   "Read by Nemotron where it is set up": "Nemotron lukee, jos se on otettu käyttöön",
   "Transcribe during the meeting": "Litteroi kokouksen aikana",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Poista käytöstä, niin tietokone pysyy viileänä: Yogurt vain nauhoittaa ja kirjoittaa litteroinnin kokouksen päätyttyä."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Poista käytöstä, niin tietokone pysyy viileänä: Yogurt vain nauhoittaa ja kirjoittaa litteroinnin kokouksen päätyttyä.",
+  "Models": "Mallit",
+  "English speech": "Englanninkielinen puhe",
+  "Mongolian speech": "Mongolinkielinen puhe",
+  "Language detection and fallback": "Kielen tunnistus ja varamalli",
+  "Notes and Ask": "Muistiinpanot ja Kysy",
+  "In use": "Käytössä",
+  "Standby": "Valmiustilassa",
+  "Running now": "Käynnissä nyt",
+  "Nemotron is not set up on this computer.": "Nemotronia ei ole otettu käyttöön tällä tietokoneella.",
+  "Switch to light theme": "Vaihda vaaleaan teemaan",
+  "Switch to dark theme": "Vaihda tummaan teemaan",
+  "No notes model is downloaded.": "Muistiinpanomallia ei ladata."
 }

@@ -825,5 +825,17 @@
   "Mongolian": "Mongools",
   "Read by Nemotron where it is set up": "Gelezen door Nemotron waar het is ingesteld",
   "Transcribe during the meeting": "Transcriberen tijdens de vergadering",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Zet uit om je computer koel te houden: Yogurt neemt alleen op en schrijft het transcript na afloop van de vergadering."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Zet uit om je computer koel te houden: Yogurt neemt alleen op en schrijft het transcript na afloop van de vergadering.",
+  "Models": "Modellen",
+  "English speech": "Engelse spraak",
+  "Mongolian speech": "Mongoolse spraak",
+  "Language detection and fallback": "Taalherkenning en reserve",
+  "Notes and Ask": "Notities en Vraag",
+  "In use": "In gebruik",
+  "Standby": "Stand-by",
+  "Running now": "Draait nu",
+  "Nemotron is not set up on this computer.": "Nemotron is niet ingesteld op deze computer.",
+  "Switch to light theme": "Naar licht thema",
+  "Switch to dark theme": "Naar donker thema",
+  "No notes model is downloaded.": "Er wordt geen notitiemodel gedownload."
 }

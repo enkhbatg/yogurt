@@ -813,5 +813,17 @@
   "Mongolian": "Moğolca",
   "Read by Nemotron where it is set up": "Kuruluysa Nemotron tarafından okunur",
   "Transcribe during the meeting": "Toplantı sırasında yazıya dök",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Bilgisayarınız ısınmasın diye kapatın: Yogurt yalnızca kayıt yapar ve dökümü toplantı bittikten sonra yazar."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "Bilgisayarınız ısınmasın diye kapatın: Yogurt yalnızca kayıt yapar ve dökümü toplantı bittikten sonra yazar.",
+  "Models": "Modeller",
+  "English speech": "İngilizce konuşma",
+  "Mongolian speech": "Moğolca konuşma",
+  "Language detection and fallback": "Dil algılama ve yedek",
+  "Notes and Ask": "Notlar ve Sor",
+  "In use": "Kullanımda",
+  "Standby": "Beklemede",
+  "Running now": "Şu anda çalışıyor",
+  "Nemotron is not set up on this computer.": "Nemotron bu bilgisayarda kurulu değil.",
+  "Switch to light theme": "Açık temaya geç",
+  "Switch to dark theme": "Koyu temaya geç",
+  "No notes model is downloaded.": "Not modeli indirilmez."
 }

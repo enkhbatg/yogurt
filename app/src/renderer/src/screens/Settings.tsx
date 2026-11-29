@@ -12,6 +12,8 @@ import { applyLanguage } from '../i18n'
 import { flushOpenNotes } from '../noteAutosave'
 import { Jargon } from '../components/Jargon'
 import { SpokenSetting } from '../components/SpokenSetting'
+import { ModelsSetting } from '../components/ModelsSetting'
+import { THEME_CHANGED } from '../components/ThemeToggle'
 import { useScrollMemory } from '../useScrollMemory'
 import { appShortcuts } from '../components/Shortcuts'
 import { CalendarSettings } from '../components/CalendarSettings'
@@ -86,6 +88,12 @@ export function Settings({ revision = 0, focus }: { revision?: number; focus?: s
   const [generalReady, setGeneralReady] = useState(false)
   const scroll = useScrollMemory<HTMLDivElement>('settings', !!prefs && !!perms)
   useEffect(() => { void window.yogurt.settings.get().then(setPrefs) }, [revision])
+  // the toolbar's light/dark switch changed Appearance: the select follows
+  useEffect(() => {
+    const read = () => void window.yogurt.settings.get().then((p) => setPrefs((was) => was && { ...was, theme: p.theme }))
+    window.addEventListener(THEME_CHANGED, read)
+    return () => window.removeEventListener(THEME_CHANGED, read)
+  }, [])
   const reload = useCallback(() => { void window.yogurt.permissions.status().then(setPerms) }, [])
   useEffect(() => {
     reload()
@@ -281,6 +289,8 @@ export function Settings({ revision = 0, focus }: { revision?: number; focus?: s
             <SpokenSetting />
             <Jargon />
           </div>
+
+          <ModelsSetting />
 
           <Backup onImported={() => { void window.yogurt.settings.get().then(setPrefs) }} />
 

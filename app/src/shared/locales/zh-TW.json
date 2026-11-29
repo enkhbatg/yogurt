@@ -783,5 +783,17 @@
   "Mongolian": "蒙古語",
   "Read by Nemotron where it is set up": "已設定時由 Nemotron 辨識",
   "Transcribe during the meeting": "會議期間轉錄",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "關閉可讓電腦保持涼爽：Yogurt 只錄音，會議結束後再產生逐字稿。"
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "關閉可讓電腦保持涼爽：Yogurt 只錄音，會議結束後再產生逐字稿。",
+  "Models": "模型",
+  "English speech": "英語語音",
+  "Mongolian speech": "蒙古語語音",
+  "Language detection and fallback": "語言辨識與備用",
+  "Notes and Ask": "筆記與提問",
+  "In use": "使用中",
+  "Standby": "待命",
+  "Running now": "正在執行",
+  "Nemotron is not set up on this computer.": "這台電腦未設定 Nemotron。",
+  "Switch to light theme": "切換為淺色主題",
+  "Switch to dark theme": "切換為深色主題",
+  "No notes model is downloaded.": "不下載筆記模型。"
 }

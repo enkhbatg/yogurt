@@ -825,5 +825,17 @@
   "Mongolian": "Mongolian",
   "Read by Nemotron where it is set up": "Binabasa ng Nemotron kung naka-set up ito",
   "Transcribe during the meeting": "Mag-transcribe habang may meeting",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "I-off para manatiling malamig ang computer mo: nagre-record lang ang Yogurt, at isinusulat ang transcript pagkatapos ng meeting."
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "I-off para manatiling malamig ang computer mo: nagre-record lang ang Yogurt, at isinusulat ang transcript pagkatapos ng meeting.",
+  "Models": "Mga model",
+  "English speech": "Pananalitang Ingles",
+  "Mongolian speech": "Pananalitang Mongolian",
+  "Language detection and fallback": "Pagtukoy ng wika at fallback",
+  "Notes and Ask": "Mga tala at Ask",
+  "In use": "Ginagamit",
+  "Standby": "Naka-standby",
+  "Running now": "Tumatakbo ngayon",
+  "Nemotron is not set up on this computer.": "Hindi naka-set up ang Nemotron sa computer na ito.",
+  "Switch to light theme": "Lumipat sa maliwanag na tema",
+  "Switch to dark theme": "Lumipat sa madilim na tema",
+  "No notes model is downloaded.": "Walang dina-download na model ng tala."
 }

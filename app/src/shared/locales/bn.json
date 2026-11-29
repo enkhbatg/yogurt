@@ -813,5 +813,17 @@
   "Mongolian": "মঙ্গোলীয়",
   "Read by Nemotron where it is set up": "যেখানে সেট আপ করা আছে সেখানে Nemotron পড়ে",
   "Transcribe during the meeting": "মিটিং চলাকালীন ট্রান্সক্রাইব করুন",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "কম্পিউটার ঠান্ডা রাখতে বন্ধ করুন: Yogurt শুধু রেকর্ড করে, আর মিটিং শেষ হলে ট্রান্সক্রিপ্ট লেখে।"
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "কম্পিউটার ঠান্ডা রাখতে বন্ধ করুন: Yogurt শুধু রেকর্ড করে, আর মিটিং শেষ হলে ট্রান্সক্রিপ্ট লেখে।",
+  "Models": "মডেল",
+  "English speech": "ইংরেজি কথা",
+  "Mongolian speech": "মঙ্গোলীয় কথা",
+  "Language detection and fallback": "ভাষা শনাক্তকরণ ও বিকল্প",
+  "Notes and Ask": "নোট ও জিজ্ঞাসা",
+  "In use": "ব্যবহারে আছে",
+  "Standby": "অপেক্ষায়",
+  "Running now": "এখন চলছে",
+  "Nemotron is not set up on this computer.": "এই কম্পিউটারে Nemotron সেট আপ করা নেই।",
+  "Switch to light theme": "হালকা থিমে যান",
+  "Switch to dark theme": "গাঢ় থিমে যান",
+  "No notes model is downloaded.": "কোনো নোট মডেল ডাউনলোড হয় না।"
 }

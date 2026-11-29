@@ -783,5 +783,17 @@
   "Mongolian": "ภาษามองโกเลีย",
   "Read by Nemotron where it is set up": "Nemotron จะถอดความเมื่อตั้งค่าไว้",
   "Transcribe during the meeting": "ถอดความระหว่างการประชุม",
-  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "ปิดเพื่อไม่ให้คอมพิวเตอร์ร้อน: Yogurt จะบันทึกเสียงอย่างเดียว และเขียนบทถอดความหลังการประชุมจบ"
+  "Turn off to keep your computer cool: Yogurt only records, and writes the transcript after the meeting ends.": "ปิดเพื่อไม่ให้คอมพิวเตอร์ร้อน: Yogurt จะบันทึกเสียงอย่างเดียว และเขียนบทถอดความหลังการประชุมจบ",
+  "Models": "โมเดล",
+  "English speech": "เสียงพูดภาษาอังกฤษ",
+  "Mongolian speech": "เสียงพูดภาษามองโกเลีย",
+  "Language detection and fallback": "การตรวจหาภาษาและสำรอง",
+  "Notes and Ask": "โน้ตและถาม",
+  "In use": "กำลังใช้",
+  "Standby": "สแตนด์บาย",
+  "Running now": "กำลังทำงาน",
+  "Nemotron is not set up on this computer.": "ยังไม่ได้ตั้งค่า Nemotron ในคอมพิวเตอร์เครื่องนี้",
+  "Switch to light theme": "เปลี่ยนเป็นธีมสว่าง",
+  "Switch to dark theme": "เปลี่ยนเป็นธีมมืด",
+  "No notes model is downloaded.": "ไม่มีการดาวน์โหลดโมเดลโน้ต"
 }
