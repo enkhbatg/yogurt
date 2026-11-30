@@ -23,7 +23,7 @@ export type DeleteRecordingResult = 'deleted' | 'missing' | 'recording' | 'not-t
 
 export type Theme = 'light' | 'dark' | 'system'
 /** Settings → Models: one job a model does (main/modelsView.ts) */
-export type ModelRole = 'english' | 'mongolian' | 'detection' | 'notes'
+export type ModelRole = 'english' | 'mongolian' | 'detection' | 'speakers' | 'notes'
 /** in use for the spoken language picked; standby for another one or a stretch the one in use can't read */
 export type ModelStatus = 'in-use' | 'standby' | 'off' | 'not-set-up'
 export type ModelInfo = { role: ModelRole; /** as people know it; null: none here */ name: string | null; bytes: number | null; status: ModelStatus; /** loaded and reading now */ running: boolean }
@@ -126,6 +126,8 @@ export type YogurtApi = {
   }
   /** the words heard in a meeting, live */
   transcript: {
+    /** who said the other side's lines: every line said by `from` (null: Them) is said by `to` (null: Them) from now on */
+    renameSpeaker(meetingId: string, from: string | null, to: string | null): Promise<number>
     draft(meetingId:string):Promise<Segment[]>
     onDraft(cb:(meetingId:string)=>void):()=>void
     onReplaced(cb:(meetingId:string)=>void):()=>void
@@ -169,6 +171,8 @@ export type YogurtApi = {
     copy(meetingId: string, what: 'notes' | 'transcript', side: 'mine' | 'enhanced'): Promise<'copied' | 'nothing' | 'failed'>
     /** asks where to save a Markdown file, then writes it */
     save(meetingId: string, side: 'mine' | 'enhanced'): Promise<'saved' | 'cancelled' | 'failed'>
+    /** opens a draft in the person's mail app: the attendees, the title, the notes and the transcript (main/email.ts) */
+    email(meetingId: string, side: 'mine' | 'enhanced'): Promise<'opened' | 'nothing' | 'failed'>
   }
   /** every meeting in one file and back (Settings): import adds the ones that are not here, never changes one that is */
   /** AI apps on this Mac reading meetings through MCP (Settings) */

@@ -825,5 +825,14 @@
   "Nemotron is not set up on this computer.": "এই কম্পিউটারে Nemotron সেট আপ করা নেই।",
   "Switch to light theme": "হালকা থিমে যান",
   "Switch to dark theme": "গাঢ় থিমে যান",
-  "No notes model is downloaded.": "কোনো নোট মডেল ডাউনলোড হয় না।"
+  "No notes model is downloaded.": "কোনো নোট মডেল ডাউনলোড হয় না।",
+  "Couldn't open your mail app": "আপনার মেইল অ্যাপ খোলা যায়নি",
+  "Email…": "ইমেইল…",
+  "Nothing to send yet": "এখনও পাঠানোর মতো কিছু নেই",
+  "Opened in your mail app": "আপনার মেইল অ্যাপে খোলা হয়েছে",
+  "Rename {name}": "{name}-এর নাম বদলান",
+  "Speaker separation": "বক্তা আলাদা করা",
+  "Speaker {n}": "বক্তা {n}",
+  "The transcript is in your clipboard: paste it here.": "ট্রান্সক্রিপ্ট আপনার ক্লিপবোর্ডে আছে: এখানে পেস্ট করুন।",
+  "Who is speaking?": "কে কথা বলছেন?"
 }

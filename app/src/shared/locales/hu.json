@@ -825,5 +825,14 @@
   "Nemotron is not set up on this computer.": "A Nemotron nincs beállítva ezen a gépen.",
   "Switch to light theme": "Váltás világos témára",
   "Switch to dark theme": "Váltás sötét témára",
-  "No notes model is downloaded.": "Nem töltődik le jegyzetmodell."
+  "No notes model is downloaded.": "Nem töltődik le jegyzetmodell.",
+  "Couldn't open your mail app": "Nem sikerült megnyitni a levelezőappot",
+  "Email…": "E-mail…",
+  "Nothing to send yet": "Még nincs mit elküldeni",
+  "Opened in your mail app": "Megnyitva a levelezőappban",
+  "Rename {name}": "{name} átnevezése",
+  "Speaker separation": "Beszélők szétválasztása",
+  "Speaker {n}": "{n}. beszélő",
+  "The transcript is in your clipboard: paste it here.": "Az átirat a vágólapon van: illeszd be ide.",
+  "Who is speaking?": "Ki beszél?"
 }

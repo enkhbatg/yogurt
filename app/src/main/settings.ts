@@ -71,8 +71,10 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
    * off (false: Yogurt only records and transcribes, and the transcript is summarised elsewhere)
    */
   localNotes?: boolean
+  /** the other side's voices told apart after each meeting, where Nemotron 3 Diarization is set up (asr/diarize.ts); on unless false */
+  diarization?: boolean
   /** nemo-speech and the Mongolian Nemotron GGUF, for meetings in Mongolian (asr/nemotron.ts); YOGURT_NEMO_SPEECH / YOGURT_NEMOTRON_MODEL win */
-  nemotron?: { binary?: string; model?: string }
+  nemotron?: { binary?: string; model?: string; diarModel?: string }
   /** the default for newly written summaries; the meeting's language when left out */
   summaryLanguage?: string
   /** a copy of each meeting goes to autoExportFolder as Markdown (autoExport.ts); off unless turned on */

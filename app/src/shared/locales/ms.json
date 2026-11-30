@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "Nemotron belum disediakan pada komputer ini.",
   "Switch to light theme": "Tukar ke tema cerah",
   "Switch to dark theme": "Tukar ke tema gelap",
-  "No notes model is downloaded.": "Tiada model nota dimuat turun."
+  "No notes model is downloaded.": "Tiada model nota dimuat turun.",
+  "Couldn't open your mail app": "Apl mel anda tidak dapat dibuka",
+  "Email…": "E-mel…",
+  "Nothing to send yet": "Belum ada apa-apa untuk dihantar",
+  "Opened in your mail app": "Dibuka dalam apl mel anda",
+  "Rename {name}": "Namakan semula {name}",
+  "Speaker separation": "Pemisahan penutur",
+  "Speaker {n}": "Penutur {n}",
+  "The transcript is in your clipboard: paste it here.": "Transkrip ada dalam papan keratan: tampalkannya di sini.",
+  "Who is speaking?": "Siapa yang bercakap?"
 }

@@ -615,6 +615,17 @@ export class Store {
   }
 
   /** Who said each line, for the lines given (names from the call, settled after the meeting). */
+  /**
+   * Every line of the other side said by `from` (null: Them, unnamed) is now said by `to` (null: Them again), in one
+   * meeting. Gives how many lines changed.
+   */
+  renameSpeaker(meetingId: string, from: string | null, to: string | null): number {
+    const r = from == null
+      ? this.db.prepare("UPDATE segments SET speaker = ? WHERE meeting_id = ? AND track = 'them' AND speaker IS NULL").run(segmentSpeaker(to), meetingId)
+      : this.db.prepare("UPDATE segments SET speaker = ? WHERE meeting_id = ? AND track = 'them' AND speaker = ?").run(segmentSpeaker(to), meetingId, from)
+    return Number(r.changes)
+  }
+
   setSegmentSpeakers(list: Array<{ id: number; speaker: string | null }>) {
     const up = this.db.prepare('UPDATE segments SET speaker = ? WHERE id = ?')
     this.db.exec('BEGIN')

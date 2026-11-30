@@ -102,7 +102,7 @@ type Opts = {
    * parakeet: parakeet-server, which takes the model, the address and the threads, and has no VAD or beam.
    * nemotron: `nemo-speech serve` (asr/nemotron.ts), an OpenAI-style API with its own arguments and health check.
    */
-  engine?: 'whisper' | 'parakeet' | 'nemotron'
+  engine?: 'whisper' | 'parakeet' | 'nemotron' | 'nemotron-diar'
   /** the VAD model: whisper skips what isn't speech */
   vadModel?: string
   /** how long loading the model may take before giving up (it takes seconds) */
@@ -146,9 +146,10 @@ const CPU_SAMPLES = 2
 
 export function createWhisperServer(o: Opts) {
   /** the program's name in the log and in errors */
-  const name = o.engine === 'parakeet' ? 'parakeet-server' : o.engine === 'nemotron' ? 'nemo-speech' : 'whisper-server'
+  const nemo = o.engine === 'nemotron' || o.engine === 'nemotron-diar'
+  const name = o.engine === 'parakeet' ? 'parakeet-server' : nemo ? 'nemo-speech' : 'whisper-server'
   /** what answers ok once the model is in: nemo-speech says so on /ready (after its warmup); the whisper.cpp servers on / */
-  const health = o.engine === 'nemotron' ? '/ready' : '/'
+  const health = nemo ? '/ready' : '/'
   let child: ChildProcess | null = null
   let starting: Promise<string> | null = null
   let address: string | null = null
@@ -190,12 +191,12 @@ export function createWhisperServer(o: Opts) {
     const port = await freePort()
     // beam 5, as in the model eval
     // 4 threads, never more than the computer has: with more, ggml's spinning threads made whisper 5 to 200 times slower
-    const args = o.engine === 'nemotron' ? nemotronArgs({ model: o.model, port, cpuOnly }) : ['-m', o.model, '--host', '127.0.0.1', '--port', String(port), '-t', String(o.threads ?? Math.min(4, availableParallelism()))]
+    const args = nemo ? nemotronArgs({ model: o.model, port, cpuOnly, diarization: o.engine === 'nemotron-diar' }) : ['-m', o.model, '--host', '127.0.0.1', '--port', String(port), '-t', String(o.threads ?? Math.min(4, availableParallelism()))]
     if (o.engine === undefined || o.engine === 'whisper') {
       args.push('-bs', '5')
       if (o.vadModel) args.push('--vad', '-vm', o.vadModel)
     }
-    if (cpuOnly && o.engine !== 'nemotron') args.push('-ng')
+    if (cpuOnly && !nemo) args.push('-ng')
     // which model goes in the log too: a report of poor transcripts needs to know if a smaller model was picked (#107)
     console.info('ASR', `${name} starts with ${basename(o.model)} on ${cpuOnly ? 'the processor' : 'the graphics card if it can'}`)
     const p = spawn(o.binary, args, { stdio: ['ignore', 'ignore', 'pipe'], windowsHide: true })

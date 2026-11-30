@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "ยังไม่ได้ตั้งค่า Nemotron ในคอมพิวเตอร์เครื่องนี้",
   "Switch to light theme": "เปลี่ยนเป็นธีมสว่าง",
   "Switch to dark theme": "เปลี่ยนเป็นธีมมืด",
-  "No notes model is downloaded.": "ไม่มีการดาวน์โหลดโมเดลโน้ต"
+  "No notes model is downloaded.": "ไม่มีการดาวน์โหลดโมเดลโน้ต",
+  "Couldn't open your mail app": "เปิดแอปอีเมลไม่ได้",
+  "Email…": "อีเมล…",
+  "Nothing to send yet": "ยังไม่มีอะไรให้ส่ง",
+  "Opened in your mail app": "เปิดในแอปอีเมลแล้ว",
+  "Rename {name}": "เปลี่ยนชื่อ {name}",
+  "Speaker separation": "การแยกผู้พูด",
+  "Speaker {n}": "ผู้พูด {n}",
+  "The transcript is in your clipboard: paste it here.": "บทถอดความอยู่ในคลิปบอร์ด: วางที่นี่",
+  "Who is speaking?": "ใครกำลังพูด"
 }

@@ -38,10 +38,13 @@ export function nemotronSetup(
   return binary && model ? { binary, model } : null
 }
 
-/** `nemo-speech serve`'s arguments: the HTTP API only, on this address, with the GGUF on the Mac's graphics or the processor */
-export function nemotronArgs(o: { model: string; port: number; cpuOnly?: boolean; platform?: string }): string[] {
+/**
+ * `nemo-speech serve`'s arguments: the HTTP API only, on this address, with the GGUF on the Mac's graphics or the
+ * processor. diarization: the GGUF is Nemotron 3 Diarization (asr/diarize.ts), served alone.
+ */
+export function nemotronArgs(o: { model: string; port: number; cpuOnly?: boolean; platform?: string; diarization?: boolean }): string[] {
   const device = o.cpuOnly ? 'cpu' : (o.platform ?? process.platform) === 'darwin' ? 'metal' : 'auto'
-  return ['serve', '--host', '127.0.0.1', '--port', String(o.port), '--no-ui', '--asr-model', o.model, '--device', device]
+  return ['serve', '--host', '127.0.0.1', '--port', String(o.port), '--no-ui', o.diarization ? '--diar-model' : '--asr-model', o.model, '--device', device]
 }
 
 /** what `POST /v1/audio/transcriptions` is sent besides the file: Mongolian, with each word's times */
@@ -103,3 +106,11 @@ export function cyrillicShare(text: string): number {
  * English one does not. (Russian and the like are heard by whisper itself, sure of them, and never get here.)
  */
 export const NEMOTRON_CYRILLIC = 0.3
+
+/** nemo-speech alone (diarization needs no Nemotron ASR model): as nemotronSetup finds it */
+export function nemoSpeechBinary(env: Record<string, string | undefined>, settings: { nemotron?: unknown } = {}, defaults: string[] = [], exists: (path: string) => boolean = existsSync): string | null {
+  const saved = settings.nemotron && typeof settings.nemotron === 'object' ? (settings.nemotron as { binary?: unknown }).binary : undefined
+  const named = [env.YOGURT_NEMO_SPEECH?.trim(), typeof saved === 'string' ? saved.trim() : undefined].find((x): x is string => !!x)
+  if (named) return exists(named) ? named : null
+  return defaults.find((d) => exists(d)) ?? null
+}

@@ -837,5 +837,14 @@
   "Nemotron is not set up on this computer.": "Hindi naka-set up ang Nemotron sa computer na ito.",
   "Switch to light theme": "Lumipat sa maliwanag na tema",
   "Switch to dark theme": "Lumipat sa madilim na tema",
-  "No notes model is downloaded.": "Walang dina-download na model ng tala."
+  "No notes model is downloaded.": "Walang dina-download na model ng tala.",
+  "Couldn't open your mail app": "Hindi mabuksan ang iyong mail app",
+  "Email…": "Email…",
+  "Nothing to send yet": "Wala pang maipapadala",
+  "Opened in your mail app": "Binuksan sa iyong mail app",
+  "Rename {name}": "Palitan ang pangalan ni {name}",
+  "Speaker separation": "Paghihiwalay ng nagsasalita",
+  "Speaker {n}": "Nagsasalita {n}",
+  "The transcript is in your clipboard: paste it here.": "Nasa clipboard mo ang transcript: i-paste ito rito.",
+  "Who is speaking?": "Sino ang nagsasalita?"
 }

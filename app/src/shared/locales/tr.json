@@ -825,5 +825,14 @@
   "Nemotron is not set up on this computer.": "Nemotron bu bilgisayarda kurulu değil.",
   "Switch to light theme": "Açık temaya geç",
   "Switch to dark theme": "Koyu temaya geç",
-  "No notes model is downloaded.": "Not modeli indirilmez."
+  "No notes model is downloaded.": "Not modeli indirilmez.",
+  "Couldn't open your mail app": "E-posta uygulaması açılamadı",
+  "Email…": "E-posta…",
+  "Nothing to send yet": "Henüz gönderilecek bir şey yok",
+  "Opened in your mail app": "E-posta uygulamasında açıldı",
+  "Rename {name}": "{name} adını değiştir",
+  "Speaker separation": "Konuşmacı ayırma",
+  "Speaker {n}": "Konuşmacı {n}",
+  "The transcript is in your clipboard: paste it here.": "Döküm panoda: buraya yapıştırın.",
+  "Who is speaking?": "Kim konuşuyor?"
 }

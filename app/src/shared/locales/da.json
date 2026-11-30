@@ -837,5 +837,14 @@
   "Nemotron is not set up on this computer.": "Nemotron er ikke sat op på denne computer.",
   "Switch to light theme": "Skift til lyst tema",
   "Switch to dark theme": "Skift til mørkt tema",
-  "No notes model is downloaded.": "Ingen notemodel hentes."
+  "No notes model is downloaded.": "Ingen notemodel hentes.",
+  "Couldn't open your mail app": "Din mailapp kunne ikke åbnes",
+  "Email…": "E-mail…",
+  "Nothing to send yet": "Intet at sende endnu",
+  "Opened in your mail app": "Åbnet i din mailapp",
+  "Rename {name}": "Omdøb {name}",
+  "Speaker separation": "Adskillelse af talere",
+  "Speaker {n}": "Taler {n}",
+  "The transcript is in your clipboard: paste it here.": "Transskriptionen ligger i udklipsholderen: indsæt den her.",
+  "Who is speaking?": "Hvem taler?"
 }

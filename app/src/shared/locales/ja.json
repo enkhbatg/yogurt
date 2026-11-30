@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "このコンピュータでは Nemotron が設定されていません。",
   "Switch to light theme": "ライトテーマに切り替え",
   "Switch to dark theme": "ダークテーマに切り替え",
-  "No notes model is downloaded.": "メモ用モデルはダウンロードされません。"
+  "No notes model is downloaded.": "メモ用モデルはダウンロードされません。",
+  "Couldn't open your mail app": "メールアプリを開けませんでした",
+  "Email…": "メール…",
+  "Nothing to send yet": "まだ送れる内容がありません",
+  "Opened in your mail app": "メールアプリで開きました",
+  "Rename {name}": "{name} の名前を変更",
+  "Speaker separation": "話者の区別",
+  "Speaker {n}": "話者 {n}",
+  "The transcript is in your clipboard: paste it here.": "文字起こしはクリップボードにあります。ここに貼り付けてください。",
+  "Who is speaking?": "誰が話していますか？"
 }

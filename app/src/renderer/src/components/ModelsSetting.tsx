@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { LoadingContent } from './LoadingContent'
-import { AudioLines, FileText, Globe, Languages } from './Icons'
+import { AudioLines, FileText, Globe, Languages, UsersRound } from './Icons'
 import type { ModelInfo, ModelRole, ModelStatus } from '../../../shared/types'
 import { t } from '../../../shared/i18n'
 
@@ -11,6 +11,7 @@ const ROLE: Record<ModelRole, { icon: typeof AudioLines; label: () => string }> 
   english: { icon: AudioLines, label: () => t('English speech') },
   mongolian: { icon: Languages, label: () => t('Mongolian speech') },
   detection: { icon: Globe, label: () => t('Language detection and fallback') },
+  speakers: { icon: UsersRound, label: () => t('Speaker separation') },
   notes: { icon: FileText, label: () => t('Notes and Ask') },
 }
 const STATUS: Record<ModelStatus, () => string> = {
@@ -29,7 +30,7 @@ export function sizeText(bytes: number, locale?: string): string {
 function detail(m: ModelInfo): string {
   if (m.name) return m.bytes == null ? m.name : `${m.name} · ${sizeText(m.bytes, document.documentElement.lang || undefined)}`
   if (m.role === 'notes' && m.status === 'off') return t('No notes model is downloaded.')
-  if (m.role === 'mongolian') return t('Nemotron is not set up on this computer.')
+  if (m.role === 'mongolian' || m.role === 'speakers') return t('Nemotron is not set up on this computer.')
   return ''
 }
 

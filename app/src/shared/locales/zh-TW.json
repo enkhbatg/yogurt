@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "這台電腦未設定 Nemotron。",
   "Switch to light theme": "切換為淺色主題",
   "Switch to dark theme": "切換為深色主題",
-  "No notes model is downloaded.": "不下載筆記模型。"
+  "No notes model is downloaded.": "不下載筆記模型。",
+  "Couldn't open your mail app": "無法開啟郵件 App",
+  "Email…": "寄送郵件…",
+  "Nothing to send yet": "尚無可寄送的內容",
+  "Opened in your mail app": "已在郵件 App 中開啟",
+  "Rename {name}": "重新命名 {name}",
+  "Speaker separation": "區分說話者",
+  "Speaker {n}": "說話者 {n}",
+  "The transcript is in your clipboard: paste it here.": "逐字稿已在剪貼簿：請貼在這裡。",
+  "Who is speaking?": "誰在說話？"
 }

@@ -7,6 +7,7 @@ import { joinSaid, unspaced } from '../../shared/said'
 import { isPromptEcho, isSilenceGuess, isSubtitleCredit, withoutPromptLabel } from './hallucination'
 import { engineFor, garbageSignal, garbageWatch, GARBAGE_MIN_CLEAR_MS, judgeable, parakeetCovers, parakeetPasses, parakeetSegments, type Engine, type ParakeetToken } from './parakeet'
 import { cyrillicShare, isMongolian, NEMOTRON_CYRILLIC, NEMOTRON_LANGUAGE_NAME, nemotronFields, nemotronSegments, type NemotronAnswer } from './nemotron'
+import { diarizationFields, turnsOf, type Turn } from './diarize'
 
 /** What a chunk turns into: lines on meeting time. The meeting and the speaker are added where they are saved. */
 export type Line = Omit<Segment, 'id' | 'meetingId' | 'speaker'> & {
@@ -219,6 +220,11 @@ export function createParakeetReader(t: Target, o: { signal?: AbortSignal; fetch
     const spoken = (c.clearMs ?? 0) >= GARBAGE_MIN_CLEAR_MS ? c.clearMs! / 1000 : c.samples.length / 16000
     return { lines, text: joinSaid(lines.map((l) => l.text)), ...garbageSignal(tokens, spoken) }
   }
+}
+
+/** a whole track's voices from nemo-speech's /v1/audio/diarizations (asr/diarize.ts), seconds into the track */
+export async function diarizeSamples(t: Target, samples: Float32Array, o: { signal?: AbortSignal; fetchFn?: typeof fetch } = {}): Promise<Turn[]> {
+  return turnsOf(await post(t, samples, diarizationFields(), { ...o, name: 'nemo-speech', path: '/v1/audio/diarizations' }))
 }
 
 /**

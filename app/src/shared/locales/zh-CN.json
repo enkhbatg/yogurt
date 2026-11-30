@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "此电脑未设置 Nemotron。",
   "Switch to light theme": "切换到浅色主题",
   "Switch to dark theme": "切换到深色主题",
-  "No notes model is downloaded.": "不下载笔记模型。"
+  "No notes model is downloaded.": "不下载笔记模型。",
+  "Couldn't open your mail app": "无法打开邮件应用",
+  "Email…": "发送邮件…",
+  "Nothing to send yet": "还没有可发送的内容",
+  "Opened in your mail app": "已在邮件应用中打开",
+  "Rename {name}": "重命名 {name}",
+  "Speaker separation": "区分说话人",
+  "Speaker {n}": "说话人 {n}",
+  "The transcript is in your clipboard: paste it here.": "转写稿已复制到剪贴板：请粘贴到这里。",
+  "Who is speaking?": "谁在说话？"
 }

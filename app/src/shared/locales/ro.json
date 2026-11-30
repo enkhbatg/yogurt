@@ -854,5 +854,14 @@
   "Nemotron is not set up on this computer.": "Nemotron nu este configurat pe acest computer.",
   "Switch to light theme": "Treci la tema luminoasă",
   "Switch to dark theme": "Treci la tema întunecată",
-  "No notes model is downloaded.": "Nu se descarcă niciun model pentru note."
+  "No notes model is downloaded.": "Nu se descarcă niciun model pentru note.",
+  "Couldn't open your mail app": "Aplicația de e-mail nu a putut fi deschisă",
+  "Email…": "E-mail…",
+  "Nothing to send yet": "Încă nu e nimic de trimis",
+  "Opened in your mail app": "Deschis în aplicația de e-mail",
+  "Rename {name}": "Redenumește {name}",
+  "Speaker separation": "Separarea vorbitorilor",
+  "Speaker {n}": "Vorbitorul {n}",
+  "The transcript is in your clipboard: paste it here.": "Transcrierea este în clipboard: lipește-o aici.",
+  "Who is speaking?": "Cine vorbește?"
 }

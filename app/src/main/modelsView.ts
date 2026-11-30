@@ -13,6 +13,7 @@ export function modelName(path: string): string {
   const known: Array<[RegExp, string]> = [
     [/parakeet-tdt-0\.6b-v3/i, 'Parakeet TDT 0.6B v3'],
     [/nemotron-asr-streaming-mn-pilot\.f16/i, 'Nemotron mn-pilot (F16)'],
+    [/nemotron-3-diarization/i, 'Nemotron 3 Diarization'],
     [/nemotron-asr-streaming-mn-pilot/i, 'Nemotron mn-pilot'],
     [/ggml-large-v3-turbo/i, 'Whisper large-v3 turbo'],
     [/ggml-(tiny|base|small|medium)(\.en)?[-.]/i, ''],
@@ -37,6 +38,9 @@ export type ModelsInput = {
   nemotron?: { model: string } | null
   /** settings.json "localNotes" */
   localNotes: boolean
+  /** Nemotron 3 Diarization, where set up (asr/diarize.ts); off: "diarization": false in settings.json */
+  diarization?: { model: string } | null
+  diarizationOff?: boolean
   /** the notes model in use, once it is downloaded */
   notesPath?: string
   /** is a speech server running with this model now? */
@@ -62,6 +66,7 @@ export function modelsView(o: ModelsInput): ModelInfo[] {
     row('mongolian', mn, !mn ? 'not-set-up' : o.spoken === 'en' ? 'standby' : 'in-use', o),
     // whisper hears each track's language in Multi-language, and reads Mongolian itself where Nemotron is not set up
     row('detection', o.installed?.asr, !o.installed?.asr ? 'not-set-up' : o.spoken === 'multi' || (o.spoken === 'mn' && !mn) || !o.installed.parakeet ? 'in-use' : 'standby', o),
+    o.diarizationOff ? { role: 'speakers', name: null, bytes: null, status: 'off', running: false } : row('speakers', o.diarization?.model, o.diarization ? 'in-use' : 'not-set-up', o),
     o.localNotes ? row('notes', o.notesPath, o.notesPath ? 'in-use' : 'not-set-up', o) : { role: 'notes', name: null, bytes: null, status: 'off', running: false },
   ]
 }

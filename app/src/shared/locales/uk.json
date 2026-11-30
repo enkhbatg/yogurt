@@ -865,5 +865,14 @@
   "Nemotron is not set up on this computer.": "Nemotron не налаштовано на цьому комп’ютері.",
   "Switch to light theme": "Перейти до світлої теми",
   "Switch to dark theme": "Перейти до темної теми",
-  "No notes model is downloaded.": "Модель нотаток не завантажується."
+  "No notes model is downloaded.": "Модель нотаток не завантажується.",
+  "Couldn't open your mail app": "Не вдалося відкрити поштову програму",
+  "Email…": "Лист…",
+  "Nothing to send yet": "Поки нічого надсилати",
+  "Opened in your mail app": "Відкрито в поштовій програмі",
+  "Rename {name}": "Перейменувати {name}",
+  "Speaker separation": "Розділення мовців",
+  "Speaker {n}": "Мовець {n}",
+  "The transcript is in your clipboard: paste it here.": "Транскрипція в буфері обміну: вставте її сюди.",
+  "Who is speaking?": "Хто говорить?"
 }

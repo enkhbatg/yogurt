@@ -840,5 +840,14 @@
   "Nemotron is not set up on this computer.": "Το Nemotron δεν έχει ρυθμιστεί σε αυτόν τον υπολογιστή.",
   "Switch to light theme": "Αλλαγή σε φωτεινό θέμα",
   "Switch to dark theme": "Αλλαγή σε σκούρο θέμα",
-  "No notes model is downloaded.": "Δεν γίνεται λήψη μοντέλου σημειώσεων."
+  "No notes model is downloaded.": "Δεν γίνεται λήψη μοντέλου σημειώσεων.",
+  "Couldn't open your mail app": "Δεν ήταν δυνατό να ανοίξει η εφαρμογή αλληλογραφίας",
+  "Email…": "Email…",
+  "Nothing to send yet": "Δεν υπάρχει ακόμη κάτι για αποστολή",
+  "Opened in your mail app": "Άνοιξε στην εφαρμογή αλληλογραφίας",
+  "Rename {name}": "Μετονομασία {name}",
+  "Speaker separation": "Διαχωρισμός ομιλητών",
+  "Speaker {n}": "Ομιλητής {n}",
+  "The transcript is in your clipboard: paste it here.": "Η απομαγνητοφώνηση είναι στο πρόχειρο: επικολλήστε την εδώ.",
+  "Who is speaking?": "Ποιος μιλάει;"
 }

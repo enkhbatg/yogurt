@@ -94,6 +94,7 @@ const api: YogurtApi = {
     },
   },
   transcript: {
+    renameSpeaker: (id, from, to) => ipcRenderer.invoke('transcript:rename-speaker', id, from, to),
     draft:id=>ipcRenderer.invoke('transcript:draft',id),
     onDraft:cb=>{const listener=(_e:unknown,id:string)=>cb(id);ipcRenderer.on('transcript:draft',listener);return()=>ipcRenderer.removeListener('transcript:draft',listener)},
     onReplaced: cb => {const listener=(_e:unknown,id:string)=>cb(id);ipcRenderer.on('transcript:replaced',listener);return()=>ipcRenderer.removeListener('transcript:replaced',listener)},
@@ -144,6 +145,7 @@ const api: YogurtApi = {
     appLink: (x, y) => ipcRenderer.invoke('share:app-link', x, y),
     copy: (id, what, side) => ipcRenderer.invoke('share:copy', id, what, side),
     save: (id, side) => ipcRenderer.invoke('share:save', id, side),
+    email: (id, side) => ipcRenderer.invoke('share:email', id, side),
   },
   audioUpload,
   audio: {

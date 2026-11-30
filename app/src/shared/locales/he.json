@@ -847,5 +847,14 @@
   "Nemotron is not set up on this computer.": "Nemotron לא מוגדר במחשב זה.",
   "Switch to light theme": "מעבר לערכת נושא בהירה",
   "Switch to dark theme": "מעבר לערכת נושא כהה",
-  "No notes model is downloaded.": "לא מורד מודל הערות."
+  "No notes model is downloaded.": "לא מורד מודל הערות.",
+  "Couldn't open your mail app": "לא ניתן לפתוח את אפליקציית הדואר",
+  "Email…": "דוא״ל…",
+  "Nothing to send yet": "אין עדיין מה לשלוח",
+  "Opened in your mail app": "נפתח באפליקציית הדואר",
+  "Rename {name}": "שינוי השם של {name}",
+  "Speaker separation": "הפרדת דוברים",
+  "Speaker {n}": "דובר {n}",
+  "The transcript is in your clipboard: paste it here.": "התמלול נמצא בלוח: הדביקו אותו כאן.",
+  "Who is speaking?": "מי מדבר?"
 }

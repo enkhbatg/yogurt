@@ -1,6 +1,6 @@
 import { usePopoverPresence } from '../motion'
 import { retryToast, toasts } from './TrashToast'
-import { Copy, Check, CircleAlert, FileDown, ShareTray } from './Icons'
+import { Copy, Check, CircleAlert, FileDown, Mail, ShareTray } from './Icons'
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { t } from '../../../shared/i18n'
 import { command, onMac } from '../keys'
@@ -39,6 +39,14 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
     say(r === 'failed' ? t("Couldn't copy. Try again.") : r === 'nothing' ? t('Nothing to copy yet') : what === 'notes' && fellBack ? t('Copied your notes') : t('Copied'),
       r === 'failed' ? 'error' : r === 'nothing' ? 'notice' : 'copied')
   }, [id, shown, status, hasEnhanced, beforeUse, say])
+  /** a draft in the person's own mail app, with the notes on the side shown and the transcript */
+  const email = useCallback(async () => {
+    if (writing) { say(t('Still generating your summary')); return }
+    if (!await beforeUse()) { say(t("Couldn't save your latest changes. Try again before copying."), 'error'); return }
+    const r = await window.yogurt.share.email(id, side)
+    say(r === 'opened' ? t('Opened in your mail app') : r === 'nothing' ? t('Nothing to send yet') : t("Couldn't open your mail app"),
+      r === 'failed' ? 'error' : r === 'nothing' ? 'notice' : 'copied')
+  }, [id, side, writing, beforeUse, say])
   const exporting = useRef(false)
   const save = async (retry = false) => {
     if (exporting.current) return
@@ -126,7 +134,10 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
             <Copy size={15} aria-hidden="true" className="flex-none text-muted" />{t('Copy transcript')}
           </button>
           <div role="separator" className="meeting-menu-divider" />
-          <button ref={(el) => { items.current[3] = el }} role="menuitem" data-testid="share-export" onClick={() => run(() => void save())} className={row}>
+          <button ref={(el) => { items.current[3] = el }} role="menuitem" data-testid="share-email" onClick={() => run(() => void email())} className={row}>
+            <Mail size={15} aria-hidden="true" className="flex-none text-muted" />{t('Email…')}
+          </button>
+          <button ref={(el) => { items.current[4] = el }} role="menuitem" data-testid="share-export" onClick={() => run(() => void save())} className={row}>
             <FileDown size={15} aria-hidden="true" className="text-muted" />{t('Save Markdown…')}
           </button>
         </div>

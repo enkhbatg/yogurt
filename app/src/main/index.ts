@@ -47,7 +47,9 @@ import { trayWindowEnd } from './trayMenu'
 import { asrFor, SetupController } from './setup'
 import { fakeMeasure, fakeParakeetMeasure, fakeParakeetTry, measureParakeet, measureSpeed, speedClipPath, speedStore, stopTiming } from './asr/speedCheck'
 import { killStale, nemoSpeechPaths, parakeetServerPath, vadModelPath, whisperServerPath } from './asr/server'
-import { nemotronSetup } from './asr/nemotron'
+import { nemoSpeechBinary, nemotronSetup } from './asr/nemotron'
+import { DIARIZATION_FILE, diarizationSetup } from './asr/diarize'
+import { createDiarizer } from './diarizeMeeting'
 import { modelsView } from './modelsView'
 import { asrKillSwitch, parakeetCovers } from './asr/parakeet'
 import { createRereads } from './asr/reread'
@@ -703,11 +705,13 @@ app.whenReady().then(() => {
   const asrNow = () => { const i = setup.installed(); return i && asrFor(i, spokenSetting(loadSettings(settingsFile))) }
   // Mongolian: nemo-speech with the Nemotron GGUF, where it is set up (env, settings.json, or the usual places)
   const nemotronNow = () => nemotronSetup(process.env, loadSettings(settingsFile), { binary: nemoSpeechPaths(), model: [join(modelsFolder(), 'asr', 'nemotron-asr-streaming-mn-pilot.f16.gguf')] })
+  // Nemotron 3 Diarization, where set up: the other side's voices told apart after each meeting (asr/diarize.ts)
+  const diarizationNow = () => isFake() ? null : diarizationSetup(process.env, loadSettings(settingsFile), nemoSpeechBinary(process.env, loadSettings(settingsFile), nemoSpeechPaths()), [join(modelsFolder(), 'asr', DIARIZATION_FILE)])
   // Settings → Models: which model reads what for the spoken language picked, and which runs now
   ipcMain.handle('settings:models', () => {
     const s = loadSettings(settingsFile)
     const running = new Set(runningSpeechModels())
-    return modelsView({ spoken: spokenSetting(s), installed: setup.installed(), nemotron: nemotronNow(), localNotes: localNotesOn(s), notesPath: setup.notesPath(),
+    return modelsView({ spoken: spokenSetting(s), installed: setup.installed(), nemotron: nemotronNow(), localNotes: localNotesOn(s), notesPath: setup.notesPath(), diarization: diarizationNow(), diarizationOff: s.diarization === false,
       running: (path) => running.has(path), size: (path) => { try { return statSync(path).size } catch { return null } } })
   })
   hookTranscription({ store, modelPath: () => asrNow()?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
@@ -753,6 +757,18 @@ app.whenReady().then(() => {
     if(e.sender!==win?.webContents||!isId(id)||!store.meeting(id)?.transcriptionAgain)return []
     const order=store.speakerOrder(id)
     return store.transcriptionDraft(id).map((s,i)=>({...s,id:-i-1,speakerColor:speakerColor(s.track,s.speaker,order)}))
+  })
+  // a speaker renamed in the transcript: every line of theirs in that meeting, and a new name joins the attendees
+  ipcMain.handle('transcript:rename-speaker', (e, id: unknown, from: unknown, to: unknown) => {
+    if (e.sender !== win?.webContents || !isId(id) || (from !== null && typeof from !== 'string') || (to !== null && typeof to !== 'string')) return 0
+    const m = store.meeting(id)
+    const name = typeof to === 'string' ? to.trim().slice(0, 200) || null : null
+    if (!m || m.state === 'recording' || (from ?? null) === name) return 0
+    const changed = store.renameSpeaker(id, from, name)
+    if (name && !m.attendees.some((a) => a.name.trim().toLocaleLowerCase() === name.toLocaleLowerCase())) store.updateMeeting(id, { attendees: [...m.attendees, { name, email: null }] })
+    win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id)
+    win?.webContents.send('meetings:changed')
+    return changed
   })
   ipcMain.handle('transcript:get', (_e, id: unknown, o: unknown) => {
     if (!isId(id)) return []
@@ -845,6 +861,21 @@ app.whenReady().then(() => {
   })
   let finishing = false, discardUnsaved = false
   busyNow = () => !!activeMeeting() || queue.busy() || setup.state.phase === 'checking' || setup.state.phase === 'downloading'
+  // the other side's voices told apart after each meeting (asr/diarize.ts), where Nemotron 3 Diarization is set up
+  const diarizer = createDiarizer({
+    store,
+    setup: diarizationNow,
+    track: async (id) => {
+      await recordingSettled(id)
+      const file = trackFile(meetingDir(id), 'them', audioKinds)
+      return file?.endsWith('.wav') ? uploadedAudio(file) : file ? helperDecode(audioHelperPath(), file) : null
+    },
+    label: (n) => t('Speaker {n}', { n }),
+    refresh: (id) => { win?.webContents.send('transcript:speakers', id); sendWidgetTranscript('transcript:speakers', id) },
+    pidFile: join(userDataDir(), 'nemo-speech-diar.pid'),
+  })
+  // once the transcript is final and the call's own names are in
+  onMeetingStopSaved((m) => { void recordingFinished(m.id).then(() => transcriptFinished(m.id)).then(() => callNames.finished(m.id)).then(() => diarizer.schedule(m.id)).catch((e) => console.error('telling the speakers apart failed', e)) })
   const savedTranscriptions = createSavedTranscriptions({
     store, ready: () => !!setup.installed()?.asr, recording: () => !!activeMeeting() || !!resumingId || finishing, live: transcriptOpen,
     tracks: async id => {
@@ -860,6 +891,8 @@ app.whenReady().then(() => {
     transcribe: (id,tracks,options) => transcribeRecorded(id,tracks,undefined,options),
     draft:id=>win?.webContents.send('transcript:draft',id),
     changed: (id,replaced) => {
+      // a recording transcribed after the meeting (or uploaded): its voices next
+      void diarizer.schedule(id)
       win?.webContents.send('meetings:changed');if(replaced){win?.webContents.send('transcript:replaced',id);void indexer.schedule()}
       // read again with the bigger whisper: notes nobody edited were written from the small one's transcript, so they are written again
       if(replaced&&rereads?.reread(id)&&store.notes(id).enhanced?.trim()&&!store.notes(id).edited)void notes.writeAgain(id)

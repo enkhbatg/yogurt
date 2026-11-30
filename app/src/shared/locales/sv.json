@@ -837,5 +837,14 @@
   "Nemotron is not set up on this computer.": "Nemotron är inte konfigurerat på den här datorn.",
   "Switch to light theme": "Byt till ljust tema",
   "Switch to dark theme": "Byt till mörkt tema",
-  "No notes model is downloaded.": "Ingen anteckningsmodell laddas ned."
+  "No notes model is downloaded.": "Ingen anteckningsmodell laddas ned.",
+  "Couldn't open your mail app": "Det gick inte att öppna e-postappen",
+  "Email…": "E-post…",
+  "Nothing to send yet": "Inget att skicka än",
+  "Opened in your mail app": "Öppnat i e-postappen",
+  "Rename {name}": "Byt namn på {name}",
+  "Speaker separation": "Talaruppdelning",
+  "Speaker {n}": "Talare {n}",
+  "The transcript is in your clipboard: paste it here.": "Transkriptionen finns i urklipp: klistra in den här.",
+  "Who is speaking?": "Vem talar?"
 }

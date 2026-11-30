@@ -1,4 +1,5 @@
-import { app, clipboard, ClipboardItem, dialog, ipcMain, ShareMenu, type BrowserWindow } from 'electron'
+import { app, clipboard, ClipboardItem, dialog, ipcMain, shell, ShareMenu, type BrowserWindow } from 'electron'
+import { emailBody, mailtoUrl, recipients } from './email'
 import { mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileNameFor, toClipboard, toMarkdownFile, transcriptClipboard } from '../shared/exportNotes'
@@ -43,6 +44,22 @@ export function hookShare(d: { store: Pick<Store, 'meeting' | 'notes' | 'segment
       return 'copied'
     } catch (err) {
       console.error('copy failed', err)
+      return 'failed'
+    }
+  })
+  // a draft in the person's own mail app: the attendees, the meeting's title, the notes and the transcript
+  ipcMain.handle('share:email', async (_e, id: unknown, side: unknown): Promise<'opened' | 'nothing' | 'failed'> => {
+    const m = typeof id === 'string' ? d.store.meeting(id) : undefined
+    if (!m) return 'nothing'
+    const mail = emailBody({ notes: toClipboard(notesOf(d.store, m.id, side).md).text, transcript: transcriptClipboard(d.store.segments(m.id)).text,
+      heading: t('Transcript'), onClipboard: t('The transcript is in your clipboard: paste it here.') })
+    if (!mail) return 'nothing'
+    try {
+      if (mail.clipboard) clipboard.writeText(mail.clipboard)
+      await shell.openExternal(mailtoUrl({ to: recipients(m.attendees, m.ownEmail), subject: m.title, body: mail.body }))
+      return 'opened'
+    } catch (err) {
+      console.error('opening the mail app failed', err)
       return 'failed'
     }
   })

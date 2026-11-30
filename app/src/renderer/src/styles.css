@@ -1106,3 +1106,7 @@ button.primary:disabled { background:var(--control);border-color:transparent;box
 .folder-meeting-choice:has(:disabled) { cursor:default; }
 .folder-meeting-choice:focus-within { background:var(--selected); }
 @media (hover:hover) { .folder-meeting-choice:hover:has(:enabled) { background:var(--control-hover); } }
+/* A speaker's name over their turn renames them: it reads as the name, and shows it is a control on hover and focus. */
+.speaker-name-button { padding:0;border:0;background:none;font:inherit;cursor:pointer;border-radius:4px;text-decoration:underline dotted transparent;text-underline-offset:3px;transition:text-decoration-color var(--dur-micro) var(--ease-out),color var(--dur-micro) var(--ease-out); }
+.speaker-name-button:hover,.speaker-name-button[data-popup-open] { color:var(--ink);text-decoration-color:currentColor; }
+.speaker-name-button:focus-visible { outline:2px solid var(--focus);outline-offset:2px; }

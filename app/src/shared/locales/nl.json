@@ -837,5 +837,14 @@
   "Nemotron is not set up on this computer.": "Nemotron is niet ingesteld op deze computer.",
   "Switch to light theme": "Naar licht thema",
   "Switch to dark theme": "Naar donker thema",
-  "No notes model is downloaded.": "Er wordt geen notitiemodel gedownload."
+  "No notes model is downloaded.": "Er wordt geen notitiemodel gedownload.",
+  "Couldn't open your mail app": "Je mailapp kon niet worden geopend",
+  "Email…": "E-mail…",
+  "Nothing to send yet": "Nog niets om te versturen",
+  "Opened in your mail app": "Geopend in je mailapp",
+  "Rename {name}": "{name} hernoemen",
+  "Speaker separation": "Sprekers scheiden",
+  "Speaker {n}": "Spreker {n}",
+  "The transcript is in your clipboard: paste it here.": "Het transcript staat op het klembord: plak het hier.",
+  "Who is speaking?": "Wie spreekt er?"
 }

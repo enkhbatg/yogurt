@@ -795,5 +795,14 @@
   "Nemotron is not set up on this computer.": "이 컴퓨터에 Nemotron이 설정되어 있지 않습니다.",
   "Switch to light theme": "밝은 테마로 전환",
   "Switch to dark theme": "어두운 테마로 전환",
-  "No notes model is downloaded.": "메모 모델을 내려받지 않습니다."
+  "No notes model is downloaded.": "메모 모델을 내려받지 않습니다.",
+  "Couldn't open your mail app": "메일 앱을 열 수 없습니다",
+  "Email…": "이메일…",
+  "Nothing to send yet": "아직 보낼 내용이 없습니다",
+  "Opened in your mail app": "메일 앱에서 열었습니다",
+  "Rename {name}": "{name} 이름 바꾸기",
+  "Speaker separation": "화자 구분",
+  "Speaker {n}": "화자 {n}",
+  "The transcript is in your clipboard: paste it here.": "녹취록이 클립보드에 있습니다. 여기에 붙여 넣으세요.",
+  "Who is speaking?": "누가 말하고 있나요?"
 }

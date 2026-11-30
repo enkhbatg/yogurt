@@ -856,5 +856,14 @@
   "Nemotron is not set up on this computer.": "Nemotron non è configurato su questo computer.",
   "Switch to light theme": "Passa al tema chiaro",
   "Switch to dark theme": "Passa al tema scuro",
-  "No notes model is downloaded.": "Non viene scaricato alcun modello per le note."
+  "No notes model is downloaded.": "Non viene scaricato alcun modello per le note.",
+  "Couldn't open your mail app": "Impossibile aprire l’app di posta",
+  "Email…": "Email…",
+  "Nothing to send yet": "Ancora niente da inviare",
+  "Opened in your mail app": "Aperto nell’app di posta",
+  "Rename {name}": "Rinomina {name}",
+  "Speaker separation": "Separazione dei parlanti",
+  "Speaker {n}": "Parlante {n}",
+  "The transcript is in your clipboard: paste it here.": "La trascrizione è negli appunti: incollala qui.",
+  "Who is speaking?": "Chi sta parlando?"
 }

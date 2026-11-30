@@ -843,5 +843,14 @@
   "Nemotron is not set up on this computer.": "Nemotronia ei ole otettu käyttöön tällä tietokoneella.",
   "Switch to light theme": "Vaihda vaaleaan teemaan",
   "Switch to dark theme": "Vaihda tummaan teemaan",
-  "No notes model is downloaded.": "Muistiinpanomallia ei ladata."
+  "No notes model is downloaded.": "Muistiinpanomallia ei ladata.",
+  "Couldn't open your mail app": "Sähköpostisovellusta ei voitu avata",
+  "Email…": "Sähköposti…",
+  "Nothing to send yet": "Ei vielä mitään lähetettävää",
+  "Opened in your mail app": "Avattu sähköpostisovelluksessa",
+  "Rename {name}": "Nimeä {name} uudelleen",
+  "Speaker separation": "Puhujien erottelu",
+  "Speaker {n}": "Puhuja {n}",
+  "The transcript is in your clipboard: paste it here.": "Litterointi on leikepöydällä: liitä se tähän.",
+  "Who is speaking?": "Kuka puhuu?"
 }

@@ -23,13 +23,14 @@ describe('model names', () => {
 describe('Settings → Models', () => {
   it('one row per job, with the model, its size and whether it runs now', () => {
     const rows = modelsView(input({ running: (p) => p === PK }))
-    expect(rows.map((m) => m.role)).toEqual(['english', 'mongolian', 'detection', 'notes'])
+    expect(rows.map((m) => m.role)).toEqual(['english', 'mongolian', 'detection', 'speakers', 'notes'])
     expect(rows[0]).toEqual({ role: 'english', name: 'Parakeet TDT 0.6B v3', bytes: 668_757_119, status: 'in-use', running: true })
     expect(rows[1]).toMatchObject({ name: 'Nemotron mn-pilot (F16)', running: false })
-    expect(rows[3]).toEqual({ role: 'notes', name: null, bytes: null, status: 'off', running: false })
+    expect(rows[3]).toMatchObject({ role: 'speakers', status: 'not-set-up' })
+    expect(rows[4]).toEqual({ role: 'notes', name: null, bytes: null, status: 'off', running: false })
   })
   it('English only: Parakeet reads, Nemotron and whisper stand by', () => {
-    expect(statuses({ spoken: 'en' })).toEqual({ english: 'in-use', mongolian: 'standby', detection: 'standby', notes: 'off' })
+    expect(statuses({ spoken: 'en' })).toEqual({ english: 'in-use', mongolian: 'standby', detection: 'standby', speakers: 'not-set-up', notes: 'off' })
   })
   it('Mongolian: Nemotron reads; without it, whisper reads Mongolian', () => {
     expect(statuses({ spoken: 'mn' })).toMatchObject({ english: 'standby', mongolian: 'in-use', detection: 'standby' })
@@ -43,9 +44,13 @@ describe('Settings → Models', () => {
     expect(rows[0]).toMatchObject({ name: 'Whisper base', status: 'in-use' })
     expect(rows[2].status).toBe('in-use')
   })
+  it('speaker separation: Nemotron 3 Diarization where set up, or off', () => {
+    expect(modelsView(input({ diarization: { model: '/nsc/Nemotron-3-Diarization.q8_0.gguf' } }))[3]).toMatchObject({ name: 'Nemotron 3 Diarization', status: 'in-use' })
+    expect(modelsView(input({ diarization: { model: '/nsc/d.gguf' }, diarizationOff: true }))[3]).toMatchObject({ name: null, status: 'off' })
+  })
   it('local notes on: the notes model, or not set up while it downloads; speech not set up before setup is done', () => {
-    expect(modelsView(input({ localNotes: true, notesPath: GEMMA }))[3]).toMatchObject({ name: 'Gemma 4 E4B', status: 'in-use' })
-    expect(modelsView(input({ localNotes: true }))[3]).toMatchObject({ name: null, status: 'not-set-up' })
+    expect(modelsView(input({ localNotes: true, notesPath: GEMMA }))[4]).toMatchObject({ name: 'Gemma 4 E4B', status: 'in-use' })
+    expect(modelsView(input({ localNotes: true }))[4]).toMatchObject({ name: null, status: 'not-set-up' })
     expect(statuses({ installed: undefined, nemotron: null })).toMatchObject({ english: 'not-set-up', mongolian: 'not-set-up', detection: 'not-set-up' })
   })
 })

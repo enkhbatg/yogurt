@@ -893,5 +893,14 @@
   "Nemotron is not set up on this computer.": "Nemotron غير مُعدّ على هذا الحاسوب.",
   "Switch to light theme": "التبديل إلى المظهر الفاتح",
   "Switch to dark theme": "التبديل إلى المظهر الداكن",
-  "No notes model is downloaded.": "لا يُنزَّل نموذج للملاحظات."
+  "No notes model is downloaded.": "لا يُنزَّل نموذج للملاحظات.",
+  "Couldn't open your mail app": "تعذّر فتح تطبيق البريد",
+  "Email…": "بريد إلكتروني…",
+  "Nothing to send yet": "لا يوجد ما يُرسَل بعد",
+  "Opened in your mail app": "فُتح في تطبيق البريد",
+  "Rename {name}": "إعادة تسمية {name}",
+  "Speaker separation": "فصل المتحدثين",
+  "Speaker {n}": "المتحدث {n}",
+  "The transcript is in your clipboard: paste it here.": "النص في الحافظة: الصقه هنا.",
+  "Who is speaking?": "من يتحدث؟"
 }
